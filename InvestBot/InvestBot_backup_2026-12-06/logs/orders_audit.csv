@@ -1,0 +1,15 @@
+time,kind,symbol,side,qty,price,reason,ok,broker_response
+2026-12-06 02:19:48,delivery,INFY,buy,25,1120.19,score 71: uptrend (price > 50-EMA > 200-DMA); 3-month return +5.6%; RSI 60 healthy (not overbought),True,paper fill
+2026-12-06 02:19:48,delivery,HINDUNILVR,buy,4,6235.79,score 70: uptrend (price > 50-EMA > 200-DMA); 3-month return +30.9%; volume above average,True,paper fill
+2026-12-06 02:19:48,intraday,RELIANCE,buy,88,322.07,broke opening-range high 317.54; above VWAP 319.25; volume surge,True,paper fill
+2026-12-06 02:19:48,delivery,INFY,sell,25,1040.8,STOP-LOSS hit (1043.93 <= 1076.22),True,paper fill
+2026-12-06 02:20:16,delivery,INFY,buy,25,1120.19,score 71: uptrend (price > 50-EMA > 200-DMA); 3-month return +5.6%; RSI 60 healthy (not overbought),True,paper fill
+2026-12-06 02:20:16,delivery,HINDUNILVR,buy,4,6235.79,score 70: uptrend (price > 50-EMA > 200-DMA); 3-month return +30.9%; volume above average,True,paper fill
+2026-12-06 02:20:16,intraday,RELIANCE,buy,88,322.07,broke opening-range high 317.54; above VWAP 319.25; volume surge,True,paper fill
+2026-12-06 02:20:16,delivery,INFY,sell,25,1040.8,STOP-LOSS hit (1043.93 <= 1076.22),True,paper fill
+2026-12-06 02:20:16,intraday,RELIANCE,sell,88,320.14,square-off time,True,paper fill
+2026-12-06 03:00:48,delivery,INFY,buy,25,1120.19,score 71: uptrend (price > 50-EMA > 200-DMA); 3-month return +5.6%; RSI 60 healthy (not overbought),True,paper fill
+2026-12-06 03:00:48,delivery,HINDUNILVR,buy,4,6235.79,score 70: uptrend (price > 50-EMA > 200-DMA); 3-month return +30.9%; volume above average,True,paper fill
+2026-12-06 03:00:48,intraday,RELIANCE,buy,88,322.07,broke opening-range high 317.54; above VWAP 319.25; volume surge,True,paper fill
+2026-12-06 03:00:48,delivery,INFY,sell,25,1040.8,STOP-LOSS hit (1043.93 <= 1076.22),True,paper fill
+2026-12-06 03:00:49,intraday,RELIANCE,sell,88,320.14,square-off time,True,paper fill

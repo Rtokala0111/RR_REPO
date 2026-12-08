@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Planner - Plans, ROM, Cutover & Test Scripts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--navy:#1f3864;--teal:#2e75b6;--light:#ddebf7;--bg:#f5f7fb;--line:#d9dee8;--ok:#c6efce;--warn:#ffeb9c;--bad:#ffc7ce;--txt:#1d2433}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--txt);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px}
+header h1{font-size:18px;margin:0;font-weight:600}header .sp{flex:1}
+header select,header button{font:inherit}
+.badge{padding:2px 8px;border-radius:10px;font-size:12px;background:#ffffff22}
+.badge.on{background:#2e7d32}.badge.off{background:#8d6e63}
+nav{display:flex;gap:2px;background:#fff;border-bottom:1px solid var(--line);padding:0 12px;overflow-x:auto}
+nav button{border:0;background:none;padding:11px 14px;cursor:pointer;font:inherit;color:#555;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.act{color:var(--navy);border-bottom-color:var(--teal);font-weight:600}
+main{padding:16px 18px;max-width:1500px;margin:auto}
+section.tab{display:none}section.tab.act{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:15px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 14px}
+label{display:flex;flex-direction:column;font-size:12px;color:#555;gap:3px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid #c5ccd8;border-radius:5px;background:#fff;min-width:0}
+textarea{min-height:70px}
+button.b{background:var(--teal);color:#fff;border:0;border-radius:5px;padding:7px 13px;cursor:pointer;font:inherit}
+button.b:hover{filter:brightness(1.08)}button.b.sec{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+button.b.dark{background:var(--navy)}button.b.sm{padding:3px 8px;font-size:12px}button.b:disabled{opacity:.5;cursor:wait}
+button.x{border:0;background:none;color:#b00;cursor:pointer;font-size:16px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:600;text-align:left;padding:6px 7px;font-size:12px;position:sticky;top:0;z-index:1}
+td{border-bottom:1px solid #eceff4;padding:4px 6px;vertical-align:top;font-size:13px}
+td input,td select,td textarea{width:100%;padding:4px 5px;font-size:13px}
+tr.ms td{font-weight:600;color:var(--navy)}
+.tw{max-height:68vh;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.st-Completed{background:var(--ok)}.st-In\ Progress{background:var(--warn)}.st-On\ Hold{background:#f8cbad}
+.kpis{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:150px}
+.kpi b{display:block;font-size:20px;color:var(--navy)}.kpi span{font-size:12px;color:#666}
+.muted{color:#777;font-size:12px}.hint{background:var(--light);border-radius:6px;padding:8px 10px;font-size:13px;margin-bottom:10px}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:62vh;overflow:auto;padding:4px}
+.msg{padding:10px 12px;border-radius:8px;max-width:85%;white-space:pre-wrap}
+.msg.u{background:var(--light);align-self:flex-end}.msg.a{background:#fff;border:1px solid var(--line)}
+.toast{position:fixed;right:18px;bottom:18px;background:#333;color:#fff;padding:10px 14px;border-radius:6px;opacity:0;transition:.3s;max-width:420px;z-index:9}
+.toast.show{opacity:.95}
+.bar{height:8px;background:#e5e9f0;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+details summary{cursor:pointer;color:var(--teal)}
+.inp{border-left:4px solid var(--teal)}.inp .row{align-items:stretch}.inp textarea{flex:1;min-height:64px}
+.inp .drop{border:2px dashed #c5ccd8;border-radius:6px;padding:8px 10px;display:flex;align-items:center;gap:8px;min-width:250px}
+.inp .drop.over{border-color:var(--teal);background:var(--light)}.inp .side{display:flex;flex-direction:column;gap:6px;min-width:170px}
+.pill{display:inline-block;background:#fff3cd;color:#7a5a00;border-radius:10px;padding:1px 8px;font-size:12px;margin-left:6px}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>Project Planner</h1>
+  <select id="projSel" title="Project"></select>
+  <button class="b sm sec" style="background:#fff" onclick="newProject()">+ New</button>
+  <button class="b sm sec" style="background:#fff" onclick="newProject(true)">+ Sample</button>
+  <span class="sp"></span>
+  <span id="aiBadge" class="badge">AI</span>
+  <button class="b sm" onclick="dl('export.xlsx')">Download Excel</button>
+</header>
+<nav id="tabs"></nav>
+<main>
+
+<!-- SETUP -->
+<section class="tab" id="t-setup">
+  <div id="in-setup"></div>
+  <div class="card"><h3>2. Project & Delivery Manager</h3><div class="grid" id="infoForm"></div></div>
+  <div class="card"><h3>3. Team / resources <span class="muted">(owners are assigned from role + module)</span></h3><div id="resTbl"></div></div>
+  <div class="card"><h3>4. Scope - modules / workstreams</h3><div id="modTbl"></div></div>
+  <div class="card"><h3>5. Scope - RICEFW objects</h3><div id="ricTbl"></div></div>
+  <div class="card"><h3>6. Test script ownership</h3><div class="grid" id="ownForm"></div>
+    <p class="muted">If the customer authors a level, the plan gets a "receive & review" task owned by the customer key user and the script sheet becomes an intake tracker.</p></div>
+  <div class="card"><h3>7. Timeline from SOW <span class="muted">(leave phases empty to auto-split start→end by methodology)</span></h3>
+    <div id="phTbl"></div><h3 style="margin-top:14px">Contractual / payment milestones</h3><div id="msTbl"></div></div>
+  <div class="card"><h3>8. PCRs (change requests)</h3><div id="pcrTbl"></div></div>
+  <div class="card"><h3>9. ROM parameters</h3><div class="grid" id="romForm"></div>
+    <details style="margin-top:8px"><summary>Day rates & overhead %</summary><div class="grid" id="rateForm" style="margin-top:8px"></div></details></div>
+  <div class="row"><button class="b dark" onclick="saveInputs(this)">Save & generate plan</button>
+    <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="regenScripts"> regenerate test scripts</label>
+    <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="regenCut"> regenerate cutover</label>
+    <span class="sp" style="flex:1"></span><button class="b sec" onclick="delProject()">Delete project</button></div>
+</section>
+
+<!-- PLAN -->
+<section class="tab" id="t-plan">
+  <div class="kpis" id="planKpis"></div>
+  <div class="card">
+    <div class="row" style="margin-bottom:8px">
+      <input id="fTxt" placeholder="Filter text / owner" oninput="renderPlan()">
+      <select id="fPhase" onchange="renderPlan()"></select><select id="fOwner" onchange="renderPlan()"></select>
+      <select id="fStatus" onchange="renderPlan()"></select>
+      <span class="sp" style="flex:1"></span>
+      <button class="b" onclick="saveTasks(this)">Save status updates</button>
+    </div>
+    <div class="tw"><table id="planTbl"></table></div>
+  </div>
+  <div class="card"><h3>Round-trip with Excel</h3>
+    <div class="hint">Mark Status / % / Actual hrs / Completed on in the downloaded Excel ("Project Plan" sheet), edit QADRI and SAP Notes there too, then upload it here to sync.</div>
+    <div class="row"><input type="file" id="impFile" accept=".xlsx"><button class="b" onclick="importXlsx(this)">Upload updated Excel</button><span id="impOut" class="muted"></span></div></div>
+</section>
+
+<!-- MILESTONES -->
+<section class="tab" id="t-ms"><div class="card"><h3>Phases</h3><div id="phView"></div></div>
+  <div class="card"><h3>Milestones & stage gates</h3><div id="msView"></div></div></section>
+
+
+<!-- ROM BUILDER -->
+<section class="tab" id="t-romb">
+  <div class="card"><h3>Start a ROM</h3>
+    <div class="grid">
+      <label>Template<select id="rbTpl"></select></label>
+      <label>Client<input id="rbClient"></label>
+      <label>Title (optional)<input id="rbTitle"></label>
+      <label>Weeks (optional)<input id="rbWeeks" type="number" min="1"></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="b" onclick="romNew(this)">Create from template</button>
+      <button class="b sec" onclick="romNew(this,true)">Create from this project's plan</button></div>
+    <details style="margin-top:10px" open><summary>Generate with AI (architect) from a brief and/or documents</summary>
+      <label style="margin-top:8px">Brief<textarea id="rbBrief" rows="5" placeholder="e.g. Client runs ECC 6.0 EHP8 SPS16 on SLES 15 / Oracle 19c, 3 systems (DEV/QAS/PRD), 2 TB DB. Upgrade to latest SPS plus OpenText VIM 7.6 SPs. Client provides SIT/UAT scripts and testers. Weekend downtime of 36 h. Offshore India delivery."></textarea></label>
+      <div class="row" style="margin-top:6px"><input type="file" id="rbFiles" multiple accept=".pdf,.docx,.xlsx,.txt,.md">
+        <button class="b" onclick="romAI(this)">Generate ROM with AI</button><span class="muted">Uses the selected template as the style guide.</span></div>
+    </details>
+  </div>
+  <div id="rbBody" style="display:none">
+    <div class="kpis" id="rbKpis"></div>
+    <div class="card"><div class="row"><b>Download:</b>
+      <button class="b" onclick="dl('romdoc/export.xlsx')">Excel ROM</button>
+      <button class="b" onclick="dl('romdoc/export.pptx')">PowerPoint ROM</button>
+      <button class="b" onclick="dl('romdoc/export.docx')">Word ROM</button>
+      <span style="flex:1"></span><button class="b dark" onclick="romSave(this)">Save & recalculate</button></div>
+      <p class="muted">PowerPoint uses your corporate master (layouts from the reference deck). Replace it: <input type="file" id="rbMaster" accept=".pptx"> <button class="b sm sec" onclick="romMaster(this)">Upload master</button></p></div>
+    <div class="card"><h3>Header & commercials</h3><div class="grid" id="rbHead"></div>
+      <div class="row" style="margin-top:8px"><label>Change duration (rescales plan & staffing)<input id="rbSetWeeks" type="number" min="1" style="width:110px"></label></div></div>
+    <div class="card"><h3>Staffing plan (FTE per week, 1 = <span id="rbHpw">40</span> h)</h3><div class="tw" style="max-height:none" id="rbStaff"></div>
+      <button class="b sm sec" style="margin-top:6px" onclick="R.staffing.push(['New role (India)',Array(R.weeks).fill(0)]);rbStaff()">+ Add role</button></div>
+    <div class="card"><h3>Project plan (week grid)</h3><div class="tw" style="max-height:none" id="rbGrid"></div>
+      <h3 style="margin-top:12px">Tasks</h3><div id="rbTasks"></div>
+      <button class="b sm sec" style="margin-top:6px" onclick="R.plan.push(['New phase',[]]);rbTasks()">+ Add phase</button></div>
+    <div class="card"><h3>Scope</h3><div class="grid" id="rbScope" style="grid-template-columns:repeat(auto-fill,minmax(420px,1fr))"></div></div>
+    <div class="card"><h3>Current → Target</h3><div id="rbCT"></div></div>
+    <div class="card"><h3>Additional scope (not in total)</h3><div id="rbAdd"></div></div>
+    <div class="card"><h3>Roles & responsibilities</h3><div id="rbRR"></div></div>
+    <div class="card"><h3>Client team</h3><div id="rbCTeam"></div></div>
+    <div class="card"><h3>Risks & mitigations</h3><div id="rbRisk"></div></div>
+  </div>
+</section>
+
+<!-- ROM -->
+<section class="tab" id="t-rom">
+  <div class="hint">ROM is computed from modules (size), RICEFW (type × complexity norms), PCR effort and overheads, with contingency and management buffer on top. Adjust parameters in Setup → 9. Send your own ROM format and it can be mapped into the export.</div>
+  <div class="kpis" id="romKpis"></div>
+  <div class="card"><h3>By category</h3><div id="romCat"></div></div>
+  <div class="card"><h3>By phase</h3><div id="romPhase"></div></div>
+  <div class="card"><h3>Effort detail</h3><div id="romLines"></div></div>
+</section>
+
+<!-- QADRI -->
+<section class="tab" id="t-qadri">
+  <div class="card"><h3>QADRI log</h3>
+    <div class="hint">"AI review" diagnoses the item as an SAP architect, web-searches for related SAP Notes/KBAs and adds candidates to the SAP Notes register as <b>To Review / not verified</b>. Open each note on SAP for Me with your S-user, then paste its text below to record the resolution.</div>
+    <div id="qTbl"></div>
+    <div class="row" style="margin-top:8px"><button class="b" onclick="saveSection('qadri',P.qadri,this)">Save QADRI</button></div>
+    <div id="qReview" style="margin-top:10px"></div></div>
+  <div class="card"><h3>SAP Notes register</h3><div id="nTbl"></div>
+    <div class="row" style="margin-top:8px"><button class="b" onclick="saveSection('sap_notes',P.sap_notes,this)">Save notes</button></div></div>
+  <div class="card"><h3>Analyse an SAP Note (paste from SAP for Me)</h3>
+    <div class="grid"><label>Linked QADRI<select id="anQ"></select></label><label>Note # (optional)<input id="anNum"></label></div>
+    <label style="margin-top:8px">Note text<textarea id="anTxt" rows="8" placeholder="Copy the note content from me.sap.com/notes/<number> and paste here"></textarea></label>
+    <div class="row" style="margin-top:8px"><button class="b" onclick="analyzeNote(this)">Analyse & update register</button></div>
+    <div id="anOut" style="margin-top:8px;white-space:pre-wrap"></div></div>
+</section>
+
+<!-- TESTS -->
+<section class="tab" id="t-tests">
+  <div class="card"><div class="row">
+    <select id="tLevel" onchange="renderTests()"><option>UT</option><option>SIT</option><option>UAT</option></select>
+    <input id="tFocus" placeholder="AI focus (optional), e.g. 'bank interface error handling'" style="flex:1">
+    <button class="b" onclick="genScripts('ai',this)">Generate with AI</button>
+    <button class="b sec" onclick="genScripts('library',this)">Reset from library</button></div>
+    <p class="muted" id="tOwn"></p>
+    <div class="tw"><table id="tTbl"></table></div></div>
+</section>
+
+<!-- CUTOVER -->
+<section class="tab" id="t-cut"><div class="card"><h3>Cutover runbook</h3><div id="cTbl"></div>
+  <div class="row" style="margin-top:8px"><button class="b" onclick="saveSection('cutover',P.cutover,this)">Save cutover</button></div></div></section>
+
+<!-- TIMESHEET -->
+<section class="tab" id="t-ts">
+  <div class="card"><div class="row"><label style="flex-direction:row;gap:6px;align-items:center"><input type="checkbox" id="tsInc" onchange="loadTs()"> include In-Progress tasks pro-rata</label>
+    <span class="sp" style="flex:1"></span><button class="b" onclick="dl('timesheet.xlsx'+($('tsInc').checked?'?include_in_progress=1':''))">Download timesheets (one sheet per person)</button></div>
+    <p class="muted">Generated from tasks marked Completed: actual hours if entered, otherwise planned effort, spread across the task's working days.</p>
+    <div id="tsSum"></div></div>
+</section>
+
+<!-- ASSISTANT -->
+<section class="tab" id="t-ai">
+  <div class="card"><h3>Ask the architect</h3>
+    <div class="hint">Answers as a senior SAP functional + technical architect and delivery manager, using this project's scope, dates, owners and open QADRI as context. Web search is used for SAP notes and current info.</div>
+    <div class="chat" id="chatBox"></div>
+    <div class="row" style="margin-top:10px"><textarea id="chatQ" style="flex:1" rows="3" placeholder="e.g. What's the critical path to go-live? / How do we configure the bank statement interface in S/4HANA? / Which risks threaten Gate 3?"></textarea>
+      <div style="display:flex;flex-direction:column;gap:6px"><button class="b" onclick="ask(this)">Ask</button>
+      <label class="b sm sec" style="text-align:center;cursor:pointer">📎 attach<input type="file" id="chatFile" accept=".pdf,.docx,.xlsx,.csv,.txt,.md" style="display:none" onchange="$('chatFileName').textContent=this.files[0]?this.files[0].name:''"></label><span class="muted" id="chatFileName"></span>
+      <label style="flex-direction:row;gap:4px;align-items:center"><input type="checkbox" id="chatWeb" checked>web</label></div></div></div>
+</section>
+
+<!-- SETTINGS -->
+<section class="tab" id="t-set"><div class="card"><h3>AI settings</h3>
+  <div class="hint">AI features use Claude. Credentials: an API key saved here (stored only in data/config.json on this machine), or ANTHROPIC_API_KEY, or <code>ant auth login</code>. Everything else works without AI.</div>
+  <div class="grid"><label>API key<input id="sKey" type="password" placeholder="(unchanged)"></label>
+    <label>Model<input id="sModel"></label>
+    <label style="flex-direction:row;gap:6px;align-items:center"><input type="checkbox" id="sFb"> refusal fallback</label></div>
+  <div class="row" style="margin-top:10px"><button class="b" onclick="saveSettings(this)">Save</button><button class="b sec" onclick="saveSettings(this,true)">Remove saved key</button><span id="sOut" class="muted"></span></div>
+  <h3 style="margin-top:16px">SAP S-user</h3>
+  <p class="muted">Your S-user ID is recorded on the project (Setup → 2) and printed on the SAP Notes sheet. The tool never stores your S-user password or logs in to SAP for Me on your behalf (SAP uses SSO/MFA): open the note link, then paste its text into QADRI → Analyse.</p>
+</div></section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let META={},P=null,PID=null,chatHist=[];
+const TABS=[["setup","Setup"],["plan","Project Plan"],["ms","Milestones & Gates"],["romb","ROM Builder"],["rom","Effort (RICEFW)"],["qadri","QADRI & SAP Notes"],["tests","UT / SIT / UAT"],["cut","Cutover"],["ts","Timesheets"],["ai","AI Assistant"],["set","Settings"]];
+function toast(m,ms=3500){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),ms)}
+async function api(url,opt={}){const o={...opt};if(o.body&&!(o.body instanceof FormData)){o.headers={'Content-Type':'application/json'};o.body=JSON.stringify(o.body)}
+  const r=await fetch(url,o);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.statusText);return j}
+async function busy(btn,fn){if(btn)btn.disabled=true;try{return await fn()}catch(e){toast('⚠ '+e.message,7000)}finally{if(btn)btn.disabled=false}}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:1});
+function dl(path){if(PID)location.href=`/api/projects/${PID}/${path}`}
+
+// ---------- generic editable table ----------
+function edTable(el,rows,cols,opt={}){const{add=true,extra,newRow}=opt;
+  const c=typeof el==='string'?$(el):el;
+  const head='<tr>'+cols.map(x=>`<th style="${x.w?'width:'+x.w:''}">${x.label}</th>`).join('')+(extra?'<th></th>':'')+'<th style="width:30px"></th></tr>';
+  const body=rows.map((r,i)=>'<tr>'+cols.map(x=>{const v=r[x.key]??'';
+    if(x.ro)return `<td>${esc(v)}</td>`;
+    if(x.opts){const o=(typeof x.opts==='function'?x.opts():x.opts);return `<td><select data-i="${i}" data-k="${x.key}">${o.map(z=>{const[val,lab]=Array.isArray(z)?z:[z,z];return `<option value="${esc(val)}" ${String(val)===String(v)?'selected':''}>${esc(lab)}</option>`}).join('')}</select></td>`}
+    if(x.area)return `<td><textarea data-i="${i}" data-k="${x.key}" rows="2">${esc(v)}</textarea></td>`;
+    return `<td><input data-i="${i}" data-k="${x.key}" type="${x.type||'text'}" value="${esc(v)}"></td>`}).join('')
+    +(extra?`<td>${extra(r,i)}</td>`:'')+`<td><button class="x" data-del="${i}" title="Remove">×</button></td></tr>`).join('');
+  c.innerHTML=`<div class="tw" style="max-height:none"><table>${head}${body}</table></div>`+(add?`<button class="b sm sec" style="margin-top:6px" data-add>+ Add row</button>`:'');
+  c.oninput=c.onchange=e=>{const t=e.target;if(t.dataset.k==null)return;const col=cols.find(x=>x.key===t.dataset.k);rows[t.dataset.i][t.dataset.k]=col.type==='number'?(t.value===''?'':Number(t.value)):t.value};
+  c.onclick=e=>{if(e.target.dataset.del!=null){rows.splice(+e.target.dataset.del,1);edTable(c,rows,cols,opt)}
+    if(e.target.dataset.add!=null){const n={};cols.forEach(x=>n[x.key]=x.def??'');Object.assign(n,newRow?newRow(rows):{});rows.push(n);edTable(c,rows,cols,opt)}};
+}
+function form(el,obj,fields){$(el).innerHTML=fields.map(f=>{const v=obj[f.key]??'';
+  if(f.opts)return `<label>${f.label}<select data-k="${f.key}">${f.opts.map(o=>`<option ${String(o)===String(v)?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+  if(f.type==='checkbox')return `<label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="${f.key}" ${v?'checked':''}>${f.label}</label>`;
+  if(f.area)return `<label style="grid-column:1/-1">${f.label}<textarea data-k="${f.key}">${esc(v)}</textarea></label>`;
+  return `<label>${f.label}<input data-k="${f.key}" type="${f.type||'text'}" value="${esc(v)}"></label>`}).join('');
+  $(el).oninput=$(el).onchange=e=>{const t=e.target,k=t.dataset.k;if(!k)return;const f=fields.find(x=>x.key===k);obj[k]=t.type==='checkbox'?t.checked:(f.type==='number'?Number(t.value):t.value)}}
+
+// ---------- init ----------
+async function init(){
+  $('tabs').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}">${l}</button>`).join('');
+  $('tabs').onclick=e=>{if(e.target.dataset.t)showTab(e.target.dataset.t)};
+  META=await api('/api/meta');aiBadge();
+  await loadList();showTab('setup');
+}
+function aiBadge(){const b=$('aiBadge');b.textContent=META.ai?'AI ready':'AI off';b.className='badge '+(META.ai?'on':'off');b.title=META.ai?META.model:'Add credentials in Settings'}
+function showTab(k){document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('act',s.id==='t-'+k));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('act',b.dataset.t===k));
+  if(k==='ts')loadTs();if(k==='set')loadSettings();if(k==='romb')romLoad()}
+async function loadList(sel){const l=await api('/api/projects');
+  if(!l.length){await newProject(true);return}
+  $('projSel').innerHTML=l.map(p=>`<option value="${p.id}">${esc(p.name||'Untitled')}${p.customer?' - '+esc(p.customer):''}</option>`).join('');
+  $('projSel').value=sel||PID||l[0].id;$('projSel').onchange=()=>openProject($('projSel').value);await openProject($('projSel').value)}
+async function newProject(sample){const name=sample?'':prompt('Project name?');if(!sample&&!name)return;
+  const r=await api('/api/projects',{method:'POST',body:{name,sample:!!sample}});PID=r.id;await loadList(r.id);showTab('setup')}
+async function delProject(){if(!confirm('Delete this project permanently? This cannot be undone.'))return;await api('/api/projects/'+PID,{method:'DELETE'});PID=null;loadList()}
+async function openProject(id){PID=id;P=await api('/api/projects/'+id);chatHist=[];$('chatBox').innerHTML='';R=null;renderAll();if($('t-romb').classList.contains('act'))romLoad()}
+
+function renderAll(){inPanels();renderSetup();renderPlanFilters();renderPlan();renderMs();renderRom();renderQadri();renderTests();renderCut()}
+
+// ---------- setup ----------
+const ROLE_OPTS=()=>Object.entries(META.roles).map(([k,v])=>[k,v]);
+function renderSetup(){
+  form('infoForm',P.info,[{key:'name',label:'Project name'},{key:'customer',label:'Customer'},{key:'sow_ref',label:'SOW reference'},
+    {key:'project_type',label:'Project type'},{key:'methodology',label:'Methodology',opts:META.methodologies},
+    {key:'start_date',label:'Start date',type:'date'},{key:'end_date',label:'End date (SOW)',type:'date'},{key:'go_live',label:'Go-live (optional)',type:'date'},
+    {key:'currency',label:'Currency'},{key:'hours_per_day',label:'Hours / day',type:'number'},{key:'landscape',label:'SAP landscape / release'},
+    {key:'s_user',label:'SAP S-user ID (no password)'},{key:'is_sap',label:'SAP project',type:'checkbox'},{key:'summary',label:'Scope summary',area:true}]);
+  const dm=P.delivery_manager;$('infoForm').insertAdjacentHTML('beforeend',`<label>Delivery Manager<input id="dmN" value="${esc(dm.name)}"></label><label>DM email<input id="dmE" value="${esc(dm.email)}"></label><label>DM phone<input id="dmP" value="${esc(dm.phone)}"></label>`);
+  ['dmN','dmE','dmP'].forEach((id,i)=>$(id).oninput=e=>{dm[['name','email','phone'][i]]=e.target.value;e.stopPropagation()});
+  edTable('resTbl',P.resources,[{key:'name',label:'Name'},{key:'role',label:'Role',opts:ROLE_OPTS,def:'FUNC'},{key:'org',label:'Org',opts:['Vendor','Customer'],def:'Vendor'},
+    {key:'module',label:'Modules (comma)'},{key:'email',label:'Email'},{key:'phone',label:'Phone'},{key:'allocation',label:'Alloc %',type:'number',def:100,w:'80px'},{key:'escalation',label:'Escalation'}]);
+  edTable('modTbl',P.modules,[{key:'code',label:'Module',opts:Object.entries(META.modules).map(([k,v])=>[k,k+' - '+v]),def:'FI'},{key:'size',label:'Scope size',opts:['Small','Medium','Large'],def:'Medium'}]);
+  edTable('ricTbl',P.ricefw,[{key:'id',label:'ID',w:'90px'},{key:'type',label:'Type',opts:Object.entries(META.ricefw_types).map(([k,v])=>[k,k+' - '+v]),def:'E'},
+    {key:'description',label:'Description'},{key:'module',label:'Module',w:'90px'},{key:'complexity',label:'Complexity',opts:['Low','Medium','High'],def:'Medium'}]);
+  $('ownForm').innerHTML=['UT','SIT','UAT'].map(l=>`<label>${l} scripts authored by<select data-l="${l}" data-f="author">${['Vendor','Customer'].map(o=>`<option ${P.test_ownership[l].author===o?'selected':''}>${o}</option>`).join('')}</select></label>
+    <label>${l} executed by<select data-l="${l}" data-f="executor">${['Vendor','Customer'].map(o=>`<option ${P.test_ownership[l].executor===o?'selected':''}>${o}</option>`).join('')}</select></label>`).join('');
+  $('ownForm').onchange=e=>{P.test_ownership[e.target.dataset.l][e.target.dataset.f]=e.target.value};
+  edTable('phTbl',P.phases,[{key:'name',label:'Phase'},{key:'start',label:'Start',type:'date'},{key:'end',label:'End',type:'date'}]);
+  edTable('msTbl',P.milestones,[{key:'name',label:'Milestone'},{key:'date',label:'Date',type:'date'},{key:'payment_pct',label:'Payment %',type:'number',w:'90px'},{key:'criteria',label:'Criteria'}]);
+  edTable('pcrTbl',P.pcrs,[{key:'id',label:'PCR ID',w:'100px'},{key:'title',label:'Title'},{key:'date',label:'Effective date',type:'date'},{key:'extend_days',label:'Schedule +days',type:'number',w:'110px'},{key:'added_effort_days',label:'Effort +person-days',type:'number',w:'130px'}]);
+  form('romForm',P.rom,[{key:'contingency_pct',label:'Contingency %',type:'number'},{key:'buffer_pct',label:'Management buffer %',type:'number'}]);
+  P.rom.rates=P.rom.rates||{};P.rom.overheads=P.rom.overheads||{};
+  const rates=P.rom.rates,ovh=P.rom.overheads;
+  $('rateForm').innerHTML=Object.keys(rates).map(k=>`<label>Rate: ${esc(k)}<input type="number" data-r="${esc(k)}" value="${rates[k]}"></label>`).join('')
+    +Object.keys(ovh).map(k=>`<label>Overhead %: ${esc(k)}<input type="number" step="1" data-o="${esc(k)}" value="${Math.round(ovh[k]*100)}"></label>`).join('');
+  $('rateForm').oninput=e=>{const t=e.target;if(t.dataset.r)rates[t.dataset.r]=Number(t.value);if(t.dataset.o)ovh[t.dataset.o]=Number(t.value)/100};
+}
+async function saveInputs(btn){await busy(btn,async()=>{const body={};['info','delivery_manager','resources','modules','ricefw','test_ownership','phases','milestones','pcrs','rom'].forEach(k=>body[k]=P[k]);
+  body.regenerate_scripts=$('regenScripts').checked;body.regenerate_cutover=$('regenCut').checked;
+  P=await api('/api/projects/'+PID,{method:'PUT',body});renderAll();toast(`Plan generated: ${P.tasks.length} tasks`);
+  const o=$('projSel').selectedOptions[0];if(o)o.textContent=P.info.name})}
+async function extractSow(btn){const f=$('sowFile').files[0];if(!f)return toast('Choose a file');
+  await busy(btn,async()=>{$('sowOut').textContent='Reading document…';const fd=new FormData();fd.append('file',f);
+    const r=await api(`/api/projects/${PID}/extract`,{method:'POST',body:fd});P=r.project;renderAll();
+    $('sowOut').textContent='Applied: '+(r.applied.join('; ')||'nothing new');toast('SOW/PCR applied')});if($('sowOut').textContent==='Reading document…')$('sowOut').textContent=''}
+
+// ---------- plan ----------
+function renderPlanFilters(){const opt=(arr,l)=>`<option value="">${l}</option>`+[...new Set(arr)].map(x=>`<option>${esc(x)}</option>`).join('');
+  $('fPhase').innerHTML=opt(P.tasks.map(t=>t.phase),'All phases');$('fOwner').innerHTML=opt(P.tasks.map(t=>t.owner).sort(),'All owners');$('fStatus').innerHTML=opt(META.statuses,'All statuses')}
+function renderPlan(){const T=P.tasks,today=new Date().toISOString().slice(0,10);
+  const done=T.filter(t=>t.status==='Completed').length,eff=T.reduce((a,t)=>a+ +t.effort_hours,0)||1,
+    earned=T.reduce((a,t)=>a+ t.effort_hours*(t.status==='Completed'?1:(+t.pct||0)/100),0),late=T.filter(t=>t.status!=='Completed'&&t.status!=='Cancelled'&&t.end<today).length;
+  $('planKpis').innerHTML=`<div class="kpi"><b>${T.length}</b><span>tasks</span></div><div class="kpi"><b>${done}</b><span>completed</span></div>
+   <div class="kpi"><b>${Math.round(earned/eff*100)}%</b><span>effort progress</span><div class="bar"><i style="width:${earned/eff*100}%"></i></div></div>
+   <div class="kpi"><b style="color:${late?'#c00':''}">${late}</b><span>overdue</span></div><div class="kpi"><b>${P.computed.go_live}</b><span>go-live</span></div>`;
+  const q=$('fTxt').value.toLowerCase(),fp=$('fPhase').value,fo=$('fOwner').value,fs=$('fStatus').value;
+  const rows=T.filter(t=>(!fp||t.phase===fp)&&(!fo||t.owner===fo)&&(!fs||t.status===fs)&&(!q||(t.task+t.owner+t.workstream).toLowerCase().includes(q)));
+  $('planTbl').innerHTML='<tr><th>ID</th><th>Phase</th><th>Task</th><th>Owner</th><th>Org</th><th>Start</th><th>End</th><th>Plan h</th><th style="width:120px">Status</th><th style="width:60px">%</th><th style="width:70px">Actual h</th><th style="width:130px">Completed on</th><th>Comments</th></tr>'+
+  rows.map(t=>`<tr class="${t.milestone?'ms':''} st-${t.status}"><td>${t.id}</td><td>${esc(t.phase)}</td><td>${esc(t.task)}<div class="muted">${esc(t.deliverable)}</div></td><td>${esc(t.owner)}<div class="muted">${esc(t.role)}</div></td><td>${t.org}</td>
+   <td>${t.start}</td><td style="${t.status!=='Completed'&&t.end<today?'color:#c00':''}">${t.end}</td><td>${t.effort_hours}</td>
+   <td><select data-id="${t.id}" data-k="status">${META.statuses.map(s=>`<option ${s===t.status?'selected':''}>${s}</option>`).join('')}</select></td>
+   <td><input data-id="${t.id}" data-k="pct" type="number" min="0" max="100" value="${t.pct||0}"></td><td><input data-id="${t.id}" data-k="actual_hours" type="number" value="${t.actual_hours||''}"></td>
+   <td><input data-id="${t.id}" data-k="completed_on" type="date" value="${t.completed_on||''}"></td><td><input data-id="${t.id}" data-k="comments" value="${esc(t.comments)}"></td></tr>`).join('');
+  $('planTbl').onchange=e=>{const t=P.tasks.find(x=>x.id===e.target.dataset.id);if(!t)return;const k=e.target.dataset.k;t[k]=k==='pct'?Number(e.target.value):e.target.value;
+    if(k==='status'&&t.status==='Completed'){t.pct=100;t.completed_on=t.completed_on||t.end}t._dirty=1}}
+async function saveTasks(btn){const d=P.tasks.filter(t=>t._dirty).map(({id,status,pct,actual_hours,completed_on,comments})=>({id,status,pct,actual_hours,completed_on,comments}));
+  if(!d.length)return toast('No changes');await busy(btn,async()=>{await api(`/api/projects/${PID}/tasks`,{method:'PATCH',body:d});P.tasks.forEach(t=>delete t._dirty);renderPlan();toast(`Saved ${d.length} task(s)`)})}
+async function importXlsx(btn){const f=$('impFile').files[0];if(!f)return toast('Choose the edited Excel');await busy(btn,async()=>{const fd=new FormData();fd.append('file',f);
+  const r=await api(`/api/projects/${PID}/import`,{method:'POST',body:fd});$('impOut').textContent=`Updated ${r.changed.tasks} task(s), ${r.changed.qadri} QADRI, ${r.changed.sap_notes} notes`;await openProject(PID)})}
+
+// ---------- milestones ----------
+function simpleTable(rows,cols){return `<div class="tw"><table><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[2]?c[2](r[c[0]],r):esc(r[c[0]])}</td>`).join('')}</tr>`).join('')}</table></div>`}
+function renderMs(){$('phView').innerHTML=simpleTable(P.computed.phases,[['name','Phase'],['start','Start'],['end','End']]);
+  $('msView').innerHTML=simpleTable(P.computed.milestones,[['date','Date'],['name','Milestone / Gate'],['type','Type'],['criteria','Criteria'],['approver','Approver'],['payment_pct','Payment %']])}
+
+// ---------- ROM ----------
+function renderRom(){const r=P.computed.rom,c=r.currency;
+  $('romKpis').innerHTML=`<div class="kpi"><b>${fmt(r.effort_days)}</b><span>base person-days</span></div><div class="kpi"><b>${fmt(r.contingency_days)}</b><span>contingency (${r.contingency_pct}%)</span></div>
+  <div class="kpi"><b>${fmt(r.buffer_days)}</b><span>mgmt buffer (${r.buffer_pct}%)</span></div><div class="kpi"><b>${fmt(r.total_days)}</b><span>TOTAL person-days</span></div>
+  <div class="kpi"><b>${c} ${fmt(r.total_cost)}</b><span>TOTAL cost</span></div><div class="kpi"><b>${fmt(r.low_days)}–${fmt(r.high_days)}</b><span>ROM range (days)</span></div>`;
+  $('romCat').innerHTML=simpleTable(Object.entries(r.by_category).map(([k,v])=>({k,d:v.days,c:v.cost})),[['k','Category'],['d','Days',fmt],['c','Cost '+c,fmt]]);
+  $('romPhase').innerHTML=simpleTable(r.by_phase,[['phase','Phase'],['share','Share',v=>Math.round(v*100)+'%'],['days','Days',fmt]]);
+  $('romLines').innerHTML=simpleTable(r.lines,[['category','Category'],['item','Item'],['detail','Basis'],['days','Days',fmt],['rate','Rate',fmt],['cost','Cost',fmt]])}
+
+// ---------- QADRI / notes ----------
+function renderQadri(){
+  edTable('qTbl',P.qadri,[{key:'id',label:'ID',w:'70px'},{key:'type',label:'Type',opts:META.qadri_types,def:'Issue'},{key:'module',label:'Module',w:'70px'},
+    {key:'description',label:'Description',area:true},{key:'priority',label:'Prio',opts:['High','Medium','Low'],def:'Medium'},{key:'owner',label:'Owner'},
+    {key:'due',label:'Due',type:'date'},{key:'status',label:'Status',opts:['Open','In Progress','Closed'],def:'Open'},{key:'sap_note',label:'SAP Note(s)'},{key:'resolution',label:'Resolution',area:true}],
+    {extra:(r,i)=>`<button class="b sm" onclick="reviewQ('${esc(r.id)}',this)">AI review</button>`,
+     newRow:rows=>({id:'Q-'+String(1+Math.max(0,...rows.map(q=>+String(q.id).replace(/\D/g,'')||0))).padStart(3,'0'),raised_on:new Date().toISOString().slice(0,10)})});
+  edTable('nTbl',P.sap_notes,[{key:'number',label:'Note #',w:'90px'},{key:'title',label:'Title'},{key:'component',label:'Component',w:'110px'},{key:'qadri_id',label:'QADRI',w:'70px'},
+    {key:'relevance',label:'Relevance',area:true},{key:'resolution',label:'Resolution',area:true},{key:'system',label:'Implemented in',w:'90px'},
+    {key:'status',label:'Status',opts:['To Review','Applicable','Not Applicable','Implemented'],def:'To Review'},{key:'verified',label:'Verified',opts:['No','Yes'],def:'No'}],
+    {extra:r=>/^\d+$/.test(r.number||'')?`<a href="https://me.sap.com/notes/${r.number}" target="_blank" rel="noopener">open</a>`:''});
+  $('anQ').innerHTML='<option value="">-</option>'+P.qadri.map(q=>`<option value="${esc(q.id)}">${esc(q.id)} ${esc((q.description||'').slice(0,60))}</option>`).join('')}
+async function saveSection(sec,data,btn){await busy(btn,async()=>{await api(`/api/projects/${PID}/${sec}`,{method:'PUT',body:data});toast('Saved')})}
+async function reviewQ(id,btn){await busy(btn,async()=>{await api(`/api/projects/${PID}/qadri`,{method:'PUT',body:P.qadri});toast('Researching '+id+'…',20000);
+  const r=await api(`/api/projects/${PID}/qadri/${encodeURIComponent(id)}/review`,{method:'POST'});P.qadri=r.qadri;P.sap_notes=r.sap_notes;renderQadri();
+  $('qReview').innerHTML=`<div class="card"><h3>AI review - ${esc(id)}</h3><b>Recommended resolution</b><div style="white-space:pre-wrap">${esc(r.review.recommended_resolution)}</div>
+   <p><b>Candidate notes (unverified):</b> ${r.review.notes.map(n=>esc(n.number+' '+n.title)).join('; ')||'none found'} | <b>Search terms:</b> ${esc(r.review.search_keywords.join(', '))}</p>
+   <details><summary>Full research</summary><div style="white-space:pre-wrap">${esc(r.review.research)}</div></details></div>`;toast('Review added')})}
+async function analyzeNote(btn){const txt=$('anTxt').value.trim();if(!txt)return toast('Paste the note text');await busy(btn,async()=>{
+  const r=await api(`/api/projects/${PID}/notes/analyze`,{method:'POST',body:{note_text:txt,qadri_id:$('anQ').value,number:$('anNum').value}});
+  P.sap_notes=r.sap_notes;P.qadri=r.qadri;renderQadri();const a=r.analysis;
+  $('anOut').innerHTML=`<b>${esc(a.number)} ${esc(a.title)}</b> - applicable: <b>${a.applicable}</b> (${esc(a.applicability_reason)})\n\n<b>Resolution</b>\n${esc(a.resolution_steps)}\n\n<b>Prerequisites</b> ${esc(a.prerequisites)}\n<b>Manual activities</b> ${esc(a.manual_activities)}`;toast('Note recorded')})}
+
+// ---------- tests ----------
+function renderTests(){const l=$('tLevel').value,S=P.test_scripts[l]||[],o=P.test_ownership[l];
+  $('tOwn').textContent=`${S.length} scripts • authored by ${o.author} • executed by ${o.executor}`;
+  $('tTbl').innerHTML='<tr><th>ID</th><th>Module</th><th>Scenario</th><th>#</th><th>Step</th><th>Expected</th><th>Author</th><th>Tester</th></tr>'+
+  S.map(s=>s.steps.map((st,i)=>`<tr><td>${i?'':esc(s.id)}</td><td>${i?'':esc(s.module)}</td><td>${i?'':'<b>'+esc(s.scenario)+'</b>'}</td><td>${st.step}</td><td>${esc(st.action)}</td><td>${esc(st.expected)}</td><td>${i?'':esc(s.author)}</td><td>${i?'':esc(s.executor)}</td></tr>`).join('')).join('')}
+async function genScripts(mode,btn){const l=$('tLevel').value;await busy(btn,async()=>{if(mode==='ai')toast('Writing '+l+' scripts…',30000);
+  P.test_scripts[l]=await api(`/api/projects/${PID}/testscripts/${l}`,{method:'POST',body:{mode,focus:$('tFocus').value}});renderTests();toast(`${P.test_scripts[l].length} ${l} scripts`)})}
+
+// ---------- cutover ----------
+function renderCut(){edTable('cTbl',P.cutover,[{key:'seq',label:'#',type:'number',w:'50px'},{key:'stage',label:'Stage'},{key:'activity',label:'Activity',area:true},{key:'system',label:'System',w:'80px'},
+  {key:'owner',label:'Owner'},{key:'start',label:'Start'},{key:'end',label:'End'},{key:'duration_h',label:'Hrs',type:'number',w:'60px'},{key:'checkpoint',label:'Checkpoint'},{key:'status',label:'Status',opts:META.statuses,def:'Not Started'}])}
+
+// ---------- timesheet ----------
+async function loadTs(){if(!PID)return;const rows=await api(`/api/projects/${PID}/timesheet${$('tsInc').checked?'?include_in_progress=1':''}`);
+  if(!rows.length){$('tsSum').innerHTML='<p class="muted">No completed tasks yet - mark tasks Completed in the Project Plan tab.</p>';return}
+  const weeks=[...new Set(rows.map(r=>r.week))].sort(),ppl=[...new Set(rows.map(r=>r.resource))].sort(),agg={};
+  rows.forEach(r=>{const k=r.resource+'|'+r.week;agg[k]=(agg[k]||0)+r.hours});
+  $('tsSum').innerHTML=`<div class="tw"><table><tr><th>Resource</th>${weeks.map(w=>`<th>${w}</th>`).join('')}<th>Total</th></tr>`+
+   ppl.map(p=>{let tot=0;return `<tr><td>${esc(p)}</td>${weeks.map(w=>{const v=agg[p+'|'+w]||0;tot+=v;return `<td>${v?fmt(v):''}</td>`}).join('')}<td><b>${fmt(tot)}</b></td></tr>`}).join('')+'</table></div>'}
+
+// ---------- AI chat ----------
+async function ask(btn){const q=$('chatQ').value.trim();if(!q&&!$('chatFile').files[0])return;const box=$('chatBox');
+  box.insertAdjacentHTML('beforeend',`<div class="msg u">${esc(q)}</div>`);$('chatQ').value='';box.scrollTop=1e9;
+  await busy(btn,async()=>{const f=$('chatFile').files[0];let body={question:q,history:chatHist,web:$('chatWeb').checked};if(f){body=new FormData();body.append('file',f);body.append('question',q);body.append('history',JSON.stringify(chatHist));body.append('web',$('chatWeb').checked?'1':'0');$('chatFile').value='';$('chatFileName').textContent='';box.lastElementChild.insertAdjacentHTML('beforeend',`<div class="muted">📎 ${esc(f.name)}</div>`)}const r=await api(`/api/projects/${PID}/chat`,{method:'POST',body});
+    chatHist.push({role:'user',content:q},{role:'assistant',content:r.answer});box.insertAdjacentHTML('beforeend',`<div class="msg a">${md(r.answer)}</div>`);box.scrollTop=1e9})}
+function md(t){return esc(t).replace(/^#{1,4} (.+)$/gm,'<b>$1</b>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/^\s*[-*] /gm,'&bull; ')}
+
+// ---------- settings ----------
+async function loadSettings(){const s=await api('/api/settings');$('sModel').value=s.model;$('sFb').checked=s.fallbacks;$('sOut').textContent=(s.has_key?'Claude key saved locally':(s.claude?'Using environment / ant credentials':'No Claude key'))+(s.free?' · free AIs via OmniAI available as fallback':' · start OmniAI for free AI fallback')}
+async function saveSettings(btn,clear){await busy(btn,async()=>{const s=await api('/api/settings',{method:'POST',body:{api_key:$('sKey').value,model:$('sModel').value,fallbacks:$('sFb').checked,clear_key:!!clear}});
+  $('sKey').value='';META.ai=s.ai;META.model=s.model;aiBadge();loadSettings();toast('Settings saved')})}
+
+// ---------- ROM builder ----------
+let R=null,RC=null,RTPL=[];
+async function romLoad(){if(!RTPL.length){RTPL=await api('/api/rom/templates');$('rbTpl').innerHTML=RTPL.map(t=>`<option value="${t.key}">${esc(t.name)} (${t.weeks} wks)</option>`).join('')}
+  $('rbClient').value=$('rbClient').value||P.info.customer||'';const r=await api(`/api/projects/${PID}/romdoc`);R=r.doc;RC=r.calc;romRender()}
+function romSet(r){R=r.doc;RC=r.calc;romRender()}
+async function romNew(btn,fromProject){await busy(btn,async()=>{romSet(await api(`/api/projects/${PID}/romdoc/new`,{method:'POST',body:fromProject?{from_project:true}:{template:$('rbTpl').value,client:$('rbClient').value,title:$('rbTitle').value,weeks:+$('rbWeeks').value||null}}));toast('ROM created')})}
+async function romAI(btn){const fd=new FormData();fd.append('brief',$('rbBrief').value);fd.append('template',$('rbTpl').value);fd.append('client',$('rbClient').value);
+  if($('rbWeeks').value)fd.append('weeks',$('rbWeeks').value);for(const f of $('rbFiles').files)fd.append('files',f);
+  if(!$('rbBrief').value.trim()&&!$('rbFiles').files.length)return toast('Write a brief or attach documents');
+  await busy(btn,async()=>{toast('Architect is drafting the ROM…',60000);romSet(await api(`/api/projects/${PID}/romdoc/ai`,{method:'POST',body:fd}));toast('AI ROM ready - review and adjust')})}
+async function romSave(btn){await busy(btn,async()=>{const body={...R};const w=+$('rbSetWeeks').value;if(w&&w!==R.weeks)body._set_weeks=w;romSet(await api(`/api/projects/${PID}/romdoc`,{method:'PUT',body}));$('rbSetWeeks').value='';toast('Saved')})}
+async function romMaster(btn){const f=$('rbMaster').files[0];if(!f)return toast('Choose a .pptx');await busy(btn,async()=>{const fd=new FormData();fd.append('file',f);const r=await api('/api/rom/master',{method:'POST',body:fd});toast(`Master updated (${r.layouts.length} layouts)`)})}
+const L2T=a=>(a||[]).join('\n'),T2L=t=>t.split('\n').map(s=>s.trim()).filter(Boolean);
+const S2T=a=>(a||[]).map(([h,items])=>'## '+h+'\n'+(items||[]).join('\n')).join('\n'),
+  T2S=t=>{const out=[];t.split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith('##'))out.push([l.replace(/^#+\s*/,''),[]]);else{if(!out.length)out.push(['General',[]]);out[out.length-1][1].push(l)}});return out};
+function romRender(){if(!R){$('rbBody').style.display='none';return}$('rbBody').style.display='block';
+  const c=RC,cur=R.currency;
+  $('rbKpis').innerHTML=`<div class="kpi"><b>${R.weeks}</b><span>weeks</span></div><div class="kpi"><b>${fmt(c.base_hours)}</b><span>base hours</span></div>
+   <div class="kpi"><b>${fmt(c.contingency_hours)}</b><span>contingency ${R.contingency_pct}%</span></div><div class="kpi"><b>${fmt(c.buffer_hours)}</b><span>buffer ${R.buffer_pct}%</span></div>
+   <div class="kpi"><b>${fmt(c.total_hours)}</b><span>TOTAL hours (≈${fmt(c.total_days)} PD)</span></div><div class="kpi"><b>${c.total_cost?cur+' '+fmt(c.total_cost):'TBC'}</b><span>cost</span></div>
+   ${c.additional_hours?`<div class="kpi"><b>${fmt(c.additional_hours)}</b><span>additional (excluded) h</span></div>`:''}`;
+  form('rbHead',R,[{key:'title',label:'Title'},{key:'client',label:'Client'},{key:'vendor',label:'Vendor'},{key:'date',label:'Date'},
+    {key:'engagement_type',label:'Engagement type'},{key:'delivery_channel',label:'Delivery channel'},{key:'hours_per_week',label:'Hours per FTE week',type:'number'},
+    {key:'hours_per_day',label:'Hours per day',type:'number'},{key:'rate',label:'Blended hourly rate (0 = TBC)',type:'number'},{key:'currency',label:'Currency'},
+    {key:'contingency_pct',label:'Contingency %',type:'number'},{key:'buffer_pct',label:'Management buffer %',type:'number'}]);
+  $('rbHpw').textContent=R.hours_per_week;rbStaff();rbGrid();rbTasks();
+  const sc=[['overall_scope','Overall scope',0],['background','Background / engagement context',0],['requested_change','Requested change',0],
+    ['deliverables','Deliverables (one per line)',1],['in_scope','In scope',1],['out_of_scope','Out of scope',1],['testing_scope','Testing scope',1],['client_scope','Client responsibilities',1]];
+  $('rbScope').innerHTML=sc.map(([k,l,list])=>`<label>${l}<textarea rows="${list?6:3}" data-k="${k}" data-l="${list}">${esc(list?L2T(R[k]):R[k]||'')}</textarea></label>`).join('')
+   +['General','Technical','Testing'].map(g=>`<label>Assumptions – ${g}<textarea rows="6" data-a="${g}">${esc(L2T((R.assumptions||{})[g]))}</textarea></label>`).join('')
+   +`<label>Detailed scope (## Stage, then items)<textarea rows="10" data-s="detailed_scope">${esc(S2T(R.detailed_scope))}</textarea></label>
+     <label>Approach (## Phase, then bullets)<textarea rows="10" data-s="approach">${esc(S2T(R.approach))}</textarea></label>
+     <label>Vendor team (## Group, then roles)<textarea rows="6" data-s="vendor_team">${esc(S2T(R.vendor_team))}</textarea></label>`;
+  $('rbScope').oninput=e=>{const t=e.target;if(t.dataset.k)R[t.dataset.k]=t.dataset.l==='1'?T2L(t.value):t.value;
+    if(t.dataset.a){R.assumptions=R.assumptions||{};R.assumptions[t.dataset.a]=T2L(t.value)}if(t.dataset.s)R[t.dataset.s]=T2S(t.value)};
+  const arrTbl=(el,key,cols)=>{const rows=(R[key]||[]).map(a=>Object.fromEntries(cols.map((c,i)=>[c.key,a[i]])));
+    edTable(el,rows,cols);$(el).addEventListener('input',()=>R[key]=rows.map(o=>cols.map(c=>o[c.key])));$(el).addEventListener('change',()=>R[key]=rows.map(o=>cols.map(c=>c.opts?o[c.key]==='true'||o[c.key]===true:o[c.key])));
+    $(el).addEventListener('click',()=>setTimeout(()=>R[key]=rows.map(o=>cols.map(c=>o[c.key])),0))};
+  arrTbl('rbCT','current_target',[{key:'c',label:'Component'},{key:'a',label:'Current'},{key:'b',label:'Target'}]);
+  arrTbl('rbAdd','additional_scope',[{key:'c',label:'Component'},{key:'b',label:'Basis',w:'120px'},{key:'h',label:'High (h)',w:'90px'},{key:'n',label:'Note'}]);
+  arrTbl('rbRR','rr',[{key:'t',label:'Task / responsibility'},{key:'v',label:R.vendor||'Vendor',opts:[[true,'X'],[false,'']],w:'110px'},{key:'c',label:R.client||'Client',opts:[[true,'X'],[false,'']],w:'110px'}]);
+  arrTbl('rbCTeam','client_team',[{key:'n',label:'Team'},{key:'d',label:'Responsibility'}]);
+  arrTbl('rbRisk','risks',[{key:'r',label:'Risk'},{key:'m',label:'Mitigation'}]);
+}
+function rbStaff(){const n=R.weeks,hpw=+R.hours_per_week||40;
+  $('rbStaff').innerHTML=`<table><tr><th>Role</th>${Array.from({length:n},(_,i)=>`<th>W${i+1}</th>`).join('')}<th>Hours</th><th></th></tr>`+
+  R.staffing.map(([role,f],i)=>`<tr><td style="min-width:220px"><input data-r="${i}" value="${esc(role)}"></td>${f.map((v,k)=>`<td><input style="width:58px;color:#0000ff" type="number" step="0.05" min="0" data-r="${i}" data-w="${k}" value="${v}"></td>`).join('')}<td><b>${fmt(f.reduce((a,b)=>a+ +b,0)*hpw)}</b></td><td><button class="x" data-del="${i}">×</button></td></tr>`).join('')+'</table>';
+  $('rbStaff').oninput=e=>{const t=e.target;if(t.dataset.r==null)return;if(t.dataset.w!=null)R.staffing[t.dataset.r][1][t.dataset.w]=+t.value;else R.staffing[t.dataset.r][0]=t.value};
+  $('rbStaff').onclick=e=>{if(e.target.dataset.del!=null){R.staffing.splice(+e.target.dataset.del,1);rbStaff()}}}
+function rbGrid(){const n=R.weeks,cell=(k,i)=>`<td><input style="width:60px;font-size:11px" data-row="${k}" data-w="${i}" value="${esc(R[k][i])}"></td>`;
+  let h=`<table><tr><th style="min-width:200px">Row</th>${Array.from({length:n},(_,i)=>`<th>W${i+1}</th>`).join('')}</tr>
+   <tr><td><b>Environment →</b></td>${R.environments.map((_,i)=>cell('environments',i)).join('')}</tr><tr><td><b>Test stage</b></td>${R.test_stages.map((_,i)=>cell('test_stages',i)).join('')}</tr>`;
+  R.plan.forEach(([ph,tasks])=>{h+=`<tr><td colspan="${n+1}" style="background:#d9d9d9"><b>${esc(ph)}</b></td></tr>`;
+    tasks.forEach(t=>{h+=`<tr><td style="font-size:12px">${esc(t.task)}</td>${Array.from({length:n},(_,i)=>`<td style="background:${i+1>=t.start&&i+1<=t.end?(t.kind==='func'?'#9dc3e6':'#2f5597'):''}"></td>`).join('')}</tr>`})});
+  $('rbGrid').innerHTML=h+'</table>';$('rbGrid').oninput=e=>{const t=e.target;if(t.dataset.row)R[t.dataset.row][t.dataset.w]=t.value}}
+function rbTasks(){$('rbTasks').innerHTML=R.plan.map(([ph,tasks],p)=>`<div style="margin-bottom:10px"><div class="row"><input data-ph="${p}" value="${esc(ph)}" style="font-weight:600;min-width:260px"><button class="x" data-delph="${p}">×</button></div><div id="rbT${p}"></div></div>`).join('');
+  R.plan.forEach(([ph,tasks],p)=>edTable('rbT'+p,tasks,[{key:'owner',label:'Owner',w:'180px'},{key:'task',label:'Task'},{key:'start',label:'Start wk',type:'number',w:'80px',def:1},{key:'end',label:'End wk',type:'number',w:'80px',def:1},{key:'kind',label:'Bar',opts:[['tech','Technical (dark)'],['func','Functional/client (light)']],def:'tech',w:'170px'}]));
+  $('rbTasks').oninput=e=>{if(e.target.dataset.ph!=null)R.plan[e.target.dataset.ph][0]=e.target.value};
+  $('rbTasks').addEventListener('change',()=>rbGrid());
+  $('rbTasks').onclick=e=>{if(e.target.dataset.delph!=null){R.plan.splice(+e.target.dataset.delph,1);rbTasks();rbGrid()}}}
+// ---------- "Build from your input" panel on every tab ----------
+const INPUTS={
+ setup:{title:'Read a SOW / PCR, or describe the project',hint:'Upload a SOW or PCR (PDF, Word, Excel, text) and/or type what you know - customer, dates, modules, scope, team, who writes test scripts. Dates, phases, milestones, modules, RICEFW, contacts and test-script ownership are merged into the inputs below; a PCR becomes a change request that shifts the timeline and adds effort.',ph:'e.g. Greenfield S/4HANA 2025 for Acme, FI/CO/MM/SD, 2 plants. Start 4 Jan 2027, go-live 20 Jul 2027. Customer writes UAT scripts. PM Priya Sharma, Basis Bala...',btn:'Read & apply',noMode:true},
+ plan:{title:'Bring your draft plan, or describe it',hint:'Upload a draft project plan (Excel / CSV / MS Project export / Word table). Columns like Task, Owner/Resource, Start, Finish, Effort, % Complete, Status are read directly - nothing is lost. Or type ideas and the architect builds the plan. Your plan then stays as given (not regenerated) until you reset it.',ph:'e.g. 3 sprints of 2 weeks for build, data migration with 3 mocks, UAT 3 weeks with business, cutover over a weekend, 4 weeks hypercare...',btn:'Build plan'},
+ ms:{target:'milestones',title:'SOW milestones, payment schedule or timeline',hint:'Upload the milestone / payment table from the SOW (Milestone, Date, Payment %, Acceptance criteria) or phase dates (Phase, Start, End) - or type them.',ph:'e.g. Blueprint sign-off 1 Mar 2027 (20%), UAT exit 15 Jun (30%), Go-live 20 Jul (40%), Hypercare exit (10%)',btn:'Build milestones'},
+ rom:{target:'ricefw',title:'Scope inventory -> effort',hint:'Upload a RICEFW / object list or functional scope sheet (ID, Type, Description, Module, Complexity), or describe the scope. Modules and RICEFW objects are added and the effort, contingency and buffer below recalculate.',ph:'e.g. 12 interfaces via CPI (bank, EDI 850/810, Salesforce), 6 Adobe forms, 20 ALV reports, migration of open POs, vendors, customers, GL balances',btn:'Build scope & effort'},
+ qadri:{title:'QADRI / RAID log or SAP Notes list',hint:'Upload an existing RAID / QADRI log or a list of SAP Notes, or paste meeting minutes / emails and the architect extracts Questions, Actions, Decisions, Risks and Issues with suggested resolutions.',ph:'Paste minutes, e.g. "Customer unsure who approves CoA. Bank format MT940 vs CAMT.053 open. Risk: key users on leave in April..."',btn:'Build log',targets:[['qadri','QADRI log'],['sap_notes','SAP Notes register']]},
+ tests:{title:'Customer-provided or draft test scripts, or scenarios',hint:'Upload test scripts (Excel / CSV / Word - one row per step or one cell with numbered steps) for the level picked above - e.g. scripts the customer provides - or describe the scenarios and the architect writes them.',ph:'e.g. Order-to-cash with credit block and partial delivery; procure-to-pay with 3-way match tolerance; bank statement auto-clearing...',btn:'Build scripts'},
+ cut:{target:'cutover',title:'Bring your draft cutover plan, or describe it',hint:'Upload a draft cutover runbook (Step, Activity, System, Owner, Start, End, Duration). Times-only, durations like "2h" or "30 min", and stage heading rows are understood. Or type ideas and the architect writes the hour-by-hour runbook with GO/NO-GO checkpoints and rollback.',ph:'e.g. Freeze Friday 6pm, legacy extract overnight, loads Saturday, business validation Sunday morning, go/no-go Sunday 2pm, users unlocked Monday 6am',btn:'Build cutover'},
+ ts:{target:'status',title:'Progress update -> timesheets',hint:'Upload a status sheet (Task ID or Task, Status, % Complete, Actual hours, Completed on) or type the update in plain words. Tasks are marked and the timesheets below regenerate.',ph:'e.g. Kick-off and landscape build are done; Bala spent 70 hours on landscape. FI config 60% complete.',btn:'Update & build timesheets'},
+};
+function inPanels(){for(const[tab,c]of Object.entries(INPUTS)){const sec=$('t-'+tab);if(!sec||$('in-'+tab+'-box'))continue;
+  let host=$('in-'+tab);if(!host){host=document.createElement('div');sec.prepend(host)}
+  const t=c.target||tab;
+  host.innerHTML=`<div class="card inp" id="in-${tab}-box"><h3>✦ ${esc(c.title)} <span id="in-${tab}-badge"></span></h3>
+   <details ${tab==='setup'?'open':''}><summary>${esc(c.hint).slice(0,120)}…</summary><div class="hint" style="margin-top:6px">${esc(c.hint)}</div></details>
+   <div class="row" style="margin-top:8px">
+    <label class="drop" id="in-${tab}-drop">📄 <input type="file" id="in-${tab}-file" accept=".xlsx,.xlsm,.csv,.tsv,.docx,.pdf,.txt,.md"></label>
+    <textarea id="in-${tab}-ideas" placeholder="Or type / paste your ideas here. ${esc(c.ph)}"></textarea>
+    <div class="side">
+     ${c.targets?`<select id="in-${tab}-target">${c.targets.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>`:''}
+     ${c.noMode?'':`<select id="in-${tab}-mode"><option value="replace">Replace current</option><option value="merge">Add to current</option></select>`}
+     <button class="b" onclick="runInput('${tab}','${t}',this)">${esc(c.btn)}</button>
+     ${tab==='plan'?'<button class="b sm sec" onclick="resetPlan(this)">Reset to generated plan</button>':''}
+    </div></div><div class="muted" id="in-${tab}-out" style="margin-top:6px"></div></div>`;
+  const dz=$(`in-${tab}-drop`),fi=$(`in-${tab}-file`);
+  ['dragover','dragenter'].forEach(e=>dz.addEventListener(e,ev=>{ev.preventDefault();dz.classList.add('over')}));
+  ['dragleave','drop'].forEach(e=>dz.addEventListener(e,()=>dz.classList.remove('over')));
+  dz.addEventListener('drop',ev=>{ev.preventDefault();if(ev.dataTransfer.files.length){fi.files=ev.dataTransfer.files}});
+ }
+ planBadge()}
+function planBadge(){const b=$('in-plan-badge');if(b)b.innerHTML=P&&P.plan_mode==='custom'?'<span class="pill">using your plan</span>':''}
+async function runInput(tab,target,btn){const f=$(`in-${tab}-file`).files[0],ideas=$(`in-${tab}-ideas`).value.trim();
+  if(!f&&!ideas)return toast('Choose a file or type your ideas first');if(!PID)return toast('Create or open a project first');
+  if($(`in-${tab}-target`))target=$(`in-${tab}-target`).value;
+  const mode=$(`in-${tab}-mode`)?$(`in-${tab}-mode`).value:'merge';
+  if(mode==='replace'&&target!=='status'&&!confirm('Replace the current '+(INPUTS[tab].title.split(/[,/]/)[0].toLowerCase())+' content with the result? (Choose "Add to current" to keep it.)'))return;
+  const fd=new FormData();if(f)fd.append('file',f);fd.append('ideas',ideas);fd.append('mode',mode);if(tab==='tests')fd.append('level',$('tLevel').value);
+  const out=$(`in-${tab}-out`);
+  await busy(btn,async()=>{out.textContent=f&&!ideas&&/\.(xlsx|xlsm|csv|tsv)$/i.test(f.name)?'Reading your sheet…':'The architect is working on it… (up to ~2 min; if the AI is slow, the standard SAP library builds it)';
+    try{const r=await api(`/api/projects/${PID}/ingest/${target}`,{method:'POST',body:fd});P=r.project;renderAll();
+      out.innerHTML=`✔ ${esc(r.message)}`;toast(r.message);$(`in-${tab}-file`).value='';if(tab==='ts')loadTs()}
+    catch(e){out.textContent='⚠ '+e.message;throw e}})}
+async function resetPlan(btn){if(!confirm('Discard your imported plan and regenerate it from the inputs (Setup)?'))return;
+  await busy(btn,async()=>{P=await api(`/api/projects/${PID}/plan/reset`,{method:'POST'});renderAll();toast(`Plan regenerated: ${P.tasks.length} tasks`)})}
+
+init();
+</script>
+</body>
+</html>

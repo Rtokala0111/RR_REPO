@@ -1,0 +1,97 @@
+# ============================================================
+#  InvestBot configuration  —  edit this file, then run:
+#     python main.py setup      (budget questionnaire, once)
+#     python main.py login      (every trading day — SEBI daily 2FA)
+#     python main.py run        (trading day loop)
+# Secrets (API key/secret, email password) go in .env, NOT here.
+# ============================================================
+
+[profile]
+name = "Raghuram"
+email_to = "raghuram.in@gmail.com"
+
+[mode]
+# "paper" = simulated money, real market prices. "live" = real orders via ICICI Breeze.
+# Run paper for at least 2-4 weeks and check reports/ before switching to live.
+trading_mode = "paper"
+paper_starting_cash = 500000
+enable_delivery = true          # long-term / swing stock buying
+enable_intraday = true
+intraday_allow_short = false    # shorting off by default
+enable_fno = false              # F&O option buying (defined risk). Turn on only after paper results.
+intraday_product = "margin"     # Breeze product code for intraday; verify in your Breeze account
+delivery_product = "cash"
+
+[risk]
+# Hard limits. The bot will NEVER exceed these, whatever a signal says.
+risk_per_trade_pct = 1.0        # max loss per trade if stop-loss hits (% of trading capital)
+max_position_pct = 10.0         # max value of any single stock (% of trading capital)
+max_open_positions = 8
+max_daily_loss_pct = 2.0        # hit this -> kill switch: exit intraday, no new orders today
+max_drawdown_pct = 8.0          # equity down this much from peak -> pause all new buys
+atr_stop_mult = 2.0             # initial stop = entry - 2 x ATR
+trail_atr_mult = 2.5            # trailing stop distance
+intraday_max_trades = 3
+intraday_squareoff_time = "15:10"
+max_orders_per_minute = 20      # far below SEBI's 10 orders/second threshold
+limit_buffer_pct = 0.3          # Breeze accepts limit orders only; marketable limit = LTP +/- buffer
+add_on_winner_R = 1.5           # add to a winning position once it is up 1.5x its initial risk
+regime_filter = true            # Nifty below 200-DMA -> halve new delivery buys, no F&O
+
+[fno]
+underlying = "NIFTY"
+lot_size = 65                   # VERIFY current NSE lot size before enabling F&O
+strike_step = 50
+expiry_weekday = 1              # 0=Mon,1=Tue (Nifty weekly expiry). Verify current NSE calendar.
+max_premium_per_trade = 6000    # max money spent on one option trade (= max loss)
+option_stop_pct = 30
+option_target_pct = 60
+max_fno_trades_per_day = 2
+
+[watchlist]
+# NSE symbols. The bot maps them to ICICI Breeze codes automatically (cached in state/).
+delivery = ["RELIANCE","HDFCBANK","ICICIBANK","INFY","TCS","ITC","LT","SBIN","BHARTIARTL",
+            "AXISBANK","KOTAKBANK","HINDUNILVR","BAJFINANCE","MARUTI","SUNPHARMA","TITAN",
+            "ULTRACEMCO","NTPC","POWERGRID","ASIANPAINT","NIFTYBEES","GOLDBEES"]
+intraday = ["RELIANCE","HDFCBANK","ICICIBANK","INFY","SBIN","AXISBANK","TATAMOTORS","LT"]
+index_code = "NIFTY"
+
+[mutual_funds]
+# AMFI category names (as in AMFI NAV file). Only Direct-Growth plans are ranked.
+categories = ["Large Cap Fund","Flexi Cap Fund","Large & Mid Cap Fund","Mid Cap Fund",
+              "Small Cap Fund","ELSS","Index Funds","Aggressive Hybrid Fund",
+              "Balanced Advantage","Liquid Fund","Gilt Fund"]
+top_n = 3
+max_funds_per_category = 40      # keeps daily survey fast
+risk_free_rate = 6.5
+switch_underperf_pct = 3.0       # switch only if best peer beats your fund by >3%/yr over 3y
+dip_alert_pct = 10.0             # fund NAV this % below 52-week high -> "invest more" alert
+# Tax / exit-load assumptions used in switch advice — confirm with your CA every year.
+equity_ltcg_rate = 12.5
+equity_ltcg_exemption = 125000
+equity_stcg_rate = 20.0
+default_exit_load_pct = 1.0
+default_exit_load_days = 365
+
+[news]
+feeds = ["https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+         "https://www.moneycontrol.com/rss/marketreports.xml",
+         "https://www.livemint.com/rss/markets"]
+use_ai_summary = true            # needs ANTHROPIC_API_KEY in .env; skipped if absent
+ai_model = "claude-sonnet-5-5"
+
+[ai]
+# AI council: every model with a key in .env is asked; decisions need agreement.
+providers = ["Claude", "ChatGPT", "Gemini"]
+claude_model = "claude-sonnet-5-5"
+openai_model = "gpt-5.5"
+gemini_model = "gemini-3.8-flash"
+web_search = true                 # let each AI search the web for fresh news (falls back if unavailable)
+min_agree = 2                     # models that must agree before a BUY/SELL counts as consensus
+require_consensus_for_buys = true # bot's new buys need AI council BUY (exits never wait for AI)
+block_without_council = false     # true = no new buys on days the council wasn't run
+
+[email]
+enabled = true
+smtp_host = "smtp.gmail.com"
+smtp_port = 587

@@ -1,0 +1,157 @@
+{
+  "at": "2026-12-08 10:27",
+  "findings": [
+    {
+      "severity": "high",
+      "area": "Mutual funds",
+      "title": "1 fund(s) in REGULAR plans",
+      "why": "Regular plans pay a distributor commission of roughly 0.6\u20131.2% a year. Over 15 years that can cost 12\u201318% of the final corpus.",
+      "action": "Stop SIPs in: HDFC BSE India Sector Leaders Index Fund - Regular Plan - Growth Option. Start the same SIP in the Direct plan. Move old units only after 1 year (LTCG \u20b91.25 lakh/yr is tax-free, exit load ends)."
+    },
+    {
+      "severity": "high",
+      "area": "Stocks",
+      "title": "CANARA HSBC LI - EQ is 22% of your market portfolio",
+      "why": "A single stock above 20% can wipe out years of gains if it crashes.",
+      "action": "Trim to under 10\u201315% over the next few months."
+    },
+    {
+      "severity": "high",
+      "area": "Insurance",
+      "title": "Large premium due 2026-12-23: Tata AIA Life xx1630 \u20b92,000,000",
+      "why": "Large premiums need cash ready; a missed one can lapse the policy.",
+      "action": "Keep the money in a liquid fund or sweep FD until the due date."
+    },
+    {
+      "severity": "medium",
+      "area": "Net worth",
+      "title": "13 accounts have no balance yet",
+      "why": "Net worth is understated until every bank, FD, NPS and property value is entered.",
+      "action": "Open the Net Worth tab and type today's balance for: HDFC Bank savings, ICICI Bank savings, SBI savings, Kotak A/c X1705 savings, Kotak A/c X2015 savings, IDFC First savings\u2026"
+    },
+    {
+      "severity": "medium",
+      "area": "Accounts",
+      "title": "Aditya Birla Money demat is INACTIVE; Geojit shows DP AMC dues",
+      "why": "Unused demat accounts still charge annual maintenance and dues can be sent to collection.",
+      "action": "Move any shares to your HDFC demat (free transfer request / CDSL Easiest), pay Geojit dues, then close both."
+    },
+    {
+      "severity": "medium",
+      "area": "Bonds",
+      "title": "MFL 29112025 (bond/NCD) is 39% of your market portfolio",
+      "why": "A single corporate issuer this large is a credit risk if its rating falls.",
+      "action": "Hold to maturity is fine; spread new debt money across AAA issuers, gilt or liquid funds (max 5\u201310% per issuer)."
+    },
+    {
+      "severity": "medium",
+      "area": "Stocks",
+      "title": "BIRLACORPN: rules say EXIT",
+      "why": "RSI 48 healthy (not overbought)",
+      "action": "Review on the Portfolio tab before acting."
+    },
+    {
+      "severity": "medium",
+      "area": "Stocks",
+      "title": "CESC: rules say EXIT",
+      "why": "",
+      "action": "Review on the Portfolio tab before acting."
+    },
+    {
+      "severity": "medium",
+      "area": "Stocks",
+      "title": "LLOYDSME: rules say EXIT",
+      "why": "",
+      "action": "Review on the Portfolio tab before acting."
+    },
+    {
+      "severity": "medium",
+      "area": "Stocks",
+      "title": "TATACAP: rules say EXIT",
+      "why": "RSI 47 healthy (not overbought)",
+      "action": "Review on the Portfolio tab before acting."
+    },
+    {
+      "severity": "medium",
+      "area": "Stocks",
+      "title": "USHAMART: rules say EXIT",
+      "why": "",
+      "action": "Review on the Portfolio tab before acting."
+    },
+    {
+      "severity": "medium",
+      "area": "Allocation",
+      "title": "Debt is 39% vs target 25%",
+      "why": "Target for age 40: equity 60%, debt 25%, gold 10%, alternatives 5%.",
+      "action": "Reduce about \u20b9139,890 via new SIPs/lump sums rather than selling (tax)."
+    },
+    {
+      "severity": "low",
+      "area": "Mutual funds",
+      "title": "Funds spread across 7 fund houses",
+      "why": "6\u20138 schemes across 7 AMCs usually means overlapping holdings and harder tracking.",
+      "action": "Target 4\u20135 funds: 1 index/large-cap, 1 flexi-cap, 1 mid-cap, 1 small-cap, 1 debt/hybrid."
+    },
+    {
+      "severity": "low",
+      "area": "Accounts",
+      "title": "8 bank relationships",
+      "why": "Idle balances in many savings accounts earn ~2.5\u20133%. Liquid funds or sweep FDs earn 6.5\u20137%.",
+      "action": "Keep 2\u20133 active banks; sweep surplus above 2 months' expenses into a liquid fund."
+    }
+  ],
+  "allocation": {
+    "equity": {
+      "have_pct": 59.9,
+      "target_pct": 60
+    },
+    "debt": {
+      "have_pct": 38.8,
+      "target_pct": 25
+    },
+    "gold": {
+      "have_pct": 1.3,
+      "target_pct": 10
+    },
+    "alternatives": {
+      "have_pct": 0.0,
+      "target_pct": 5
+    }
+  },
+  "facts": {
+    "amcs": [
+      "Quant MF (folio ..0861)",
+      "ICICI Prudential MF (folio 45942075, Large & Mid Cap)",
+      "Nippon India MF (folios ..9792, ..9803)",
+      "Invesco India MF (folio ..0255: Flexi Cap + Small Cap)",
+      "SBI MF (2 folios)",
+      "HDFC MF",
+      "Aditya Birla Sun Life MF",
+      "Edelweiss MF (redeemed)"
+    ],
+    "regular_plans": [
+      "Invesco India Flexi Cap Fund - Regular Plan - Growth",
+      "Invesco India Small Cap Fund - Regular Plan - Growth"
+    ],
+    "demat": [
+      "HDFC Bank demat",
+      "Aditya Birla Money (CDSL 1203760002696519, flagged INACTIVE)",
+      "Geojit (outstanding DP AMC dues notice)"
+    ],
+    "banks": [
+      "HDFC",
+      "ICICI",
+      "SBI",
+      "Kotak x2",
+      "IDFC First",
+      "IndusInd",
+      "RBL",
+      "PNB"
+    ],
+    "other": [
+      "NPS (Protean monthly statements)",
+      "HDFC Bank FDs (renewal advices)"
+    ]
+  },
+  "score": 28
+}

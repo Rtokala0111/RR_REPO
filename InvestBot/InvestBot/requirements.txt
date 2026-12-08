@@ -1,0 +1,6 @@
+pandas>=2.1
+numpy>=1.26
+requests>=2.31
+yfinance>=0.2.50
+pypdf>=4.0
+cryptography>=42

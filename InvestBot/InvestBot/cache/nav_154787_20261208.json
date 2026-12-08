@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "fund_house": "Carnelian Mutual Fund",
+    "scheme_type": "Open Ended Schemes",
+    "scheme_category": "Equity Schemes - Small Cap Fund",
+    "scheme_code": 154787,
+    "scheme_name": "Carnelian Small Cap Fund - Direct Plan - Growth",
+    "isin_growth": "INF30CN01095",
+    "isin_div_reinvestment": null
+  },
+  "data": [
+    {
+      "date": "04-12-2026",
+      "nav": "10.06700"
+    },
+    {
+      "date": "03-12-2026",
+      "nav": "10.07800"
+    },
+    {
+      "date": "02-12-2026",
+      "nav": "10.03700"
+    },
+    {
+      "date": "01-12-2026",
+      "nav": "10.07500"
+    },
+    {
+      "date": "30-11-2026",
+      "nav": "10.01800"
+    },
+    {
+      "date": "27-11-2026",
+      "nav": "9.97300"
+    },
+    {
+      "date": "26-11-2026",
+      "nav": "9.95200"
+    },
+    {
+      "date": "25-11-2026",
+      "nav": "9.97400"
+    },
+    {
+      "date": "23-11-2026",
+      "nav": "9.97400"
+    },
+    {
+      "date": "20-11-2026",
+      "nav": "10.06700"
+    },
+    {
+      "date": "19-11-2026",
+      "nav": "10.06100"
+    },
+    {
+      "date": "18-11-2026",
+      "nav": "9.95700"
+    },
+    {
+      "date": "17-11-2026",
+      "nav": "9.99900"
+    },
+    {
+      "date": "16-11-2026",
+      "nav": "10.01300"
+    },
+    {
+      "date": "13-11-2026",
+      "nav": "10.10500"
+    },
+    {
+      "date": "12-11-2026",
+      "nav": "10.16600"
+    },
+    {
+      "date": "11-11-2026",
+      "nav": "10.07600"
+    },
+    {
+      "date": "09-11-2026",
+      "nav": "10.03270"
+    }
+  ],
+  "status": "SUCCESS"
+}

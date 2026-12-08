@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArthaVriddhi</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg"><meta name="theme-color" content="#151b2c"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1c2230;--mut:#6b7385;--line:#e5e8ee;--acc:#3b5bdb;--pos:#0b7a43;--neg:#b42318;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#151b2c;color:#fff;padding:12px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header b{font-size:18px}header .sub{color:#aab2c8;font-size:12px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}nav button{background:none;border:0;color:#c9d0e2;padding:7px 12px;border-radius:7px;cursor:pointer;font:inherit}
+nav button.on{background:#2b3552;color:#fff}
+main{max-width:1180px;margin:18px auto;padding:0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.kpi span{color:var(--mut);font-size:12px}.kpi b{display:block;font-size:20px;margin-top:2px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:9px;cursor:pointer;font:inherit}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}.btn.red{background:var(--neg);color:#fff;border-color:var(--neg)}
+.btn:disabled{opacity:.5;cursor:wait}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12px}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700;background:#eef1f7;color:#334}
+.BUY,.ADD,.INVEST{background:#dcfce7;color:#14532d}.SELL,.EXIT,.TRIM,.SWITCH,.AVOID{background:#fee2e2;color:#7f1d1d}.HOLD,.WATCH,.REVIEW{background:#e0e7ff;color:#312e81}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.mut{color:var(--mut)}.small{font-size:12px}
+.bar{height:6px;background:#e9ecf3;border-radius:4px;min-width:60px}.bar i{display:block;height:6px;background:var(--acc);border-radius:4px}
+.job{padding:10px 14px;border-radius:10px;background:#eef2ff;margin-bottom:16px;display:none}.job.err{background:#fee2e2}
+.check li{margin:4px 0}.ok::before{content:"✔ ";color:var(--pos)}.no::before{content:"✖ ";color:var(--neg)}.nice::before{content:"○ ";color:var(--warn)}
+.warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:9px 12px;margin:8px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+label{display:block;font-size:12px;color:var(--mut);margin-top:8px}input,select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.ans{white-space:pre-wrap;background:#f8fafc;border-left:4px solid var(--acc);padding:10px 12px;border-radius:6px}
+details summary{cursor:pointer;color:var(--acc)}
+.tab{display:none}.tab.on{display:block}
+.sev{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700}.sev.high{background:#fee2e2;color:#7f1d1d}.sev.medium{background:#fff7ed;color:#9a3412}.sev.low{background:#eef1f7;color:#334}
+.ACCUMULATE{background:#dcfce7;color:#14532d}
+.chat{max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.msg{padding:9px 12px;border-radius:10px;white-space:pre-wrap;max-width:88%}.msg.user{align-self:flex-end;background:#3b5bdb;color:#fff}.msg.assistant{background:#f1f3f9}
+@media(max-width:640px){main{padding:0 8px}header{padding:10px}nav button{padding:6px 8px;font-size:13px}table{font-size:12px}.kpi b{font-size:16px}}
+.foot{color:var(--mut);font-size:12px;margin:24px 0}
+</style></head><body>
+<header><div><b>ArthaVriddhi</b> <span class="sub">अर्थवृद्धि</span><div class="sub" id="now"></div></div>
+<nav id="nav"></nav></header>
+<main>
+<div class="job" id="job"></div>
+
+<section class="tab" id="t-home">
+  <div class="kpis" id="kpis"></div>
+  <div class="card"><h2>What do you want to do?</h2>
+    <div class="btns">
+      <button class="btn pri" onclick="job('daily')">▶ Run my full daily check</button>
+      <button class="btn" onclick="job('sync')">📥 Sync portfolio from Gmail</button>
+      <button class="btn" onclick="job('analyse')">📈 Refresh prices &amp; signals</button>
+      <button class="btn" onclick="job('council')">🤖 Ask the AI council</button>
+      <button class="btn" onclick="job('wealth')">💰 Net worth + review + opportunities</button>
+      <button class="btn" onclick="job('notify')">📲 Send WhatsApp summary now</button>
+      <button class="btn" onclick="openReport()">📄 Open latest report</button>
+    </div>
+    <p class="mut small">The daily check reads your statements, prices everything, scans the news, ranks mutual funds, asks every AI you've connected and emails you the report. It takes 2–5 minutes.</p>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Today's suggested actions</h2><div id="actions"></div></div>
+    <div class="card"><h2>Setup checklist</h2><ul class="check" id="setup"></ul></div>
+  </div>
+  <div class="card"><h2>Market news</h2><div id="news"></div></div>
+</section>
+
+<section class="tab" id="t-portfolio">
+  <div class="card"><h2>My portfolio</h2><div id="pfsrc" class="mut small"></div><div id="pfwarn"></div><div id="pf"></div></div>
+</section>
+
+<section class="tab" id="t-mf">
+  <div class="card"><h2>My mutual funds: hold, switch or invest more</h2><div id="mfmine"></div>
+  <p class="mut small">This list covers funds found in your statements and any you add to <code>state\mf_holdings.csv</code>. Switch advice weighs the tax and exit load against the extra return.</p></div>
+  <div class="card"><h2>Best funds by category (Direct-Growth)</h2><div id="mftop"></div></div>
+</section>
+
+
+<section class="tab" id="t-networth">
+  <div class="kpis" id="nwk"></div>
+  <div class="grid2">
+    <div class="card"><h2>Where my money is</h2><div id="nwclass"></div><canvas id="nwchart" height="120" style="width:100%;margin-top:10px"></canvas></div>
+    <div class="card"><h2>Add or update an asset / loan</h2>
+      <input type="hidden" id="a_id"><label>Type</label><select id="a_cls"></select>
+      <label>Name</label><input id="a_name" placeholder="e.g. HDFC savings, Emaar shares, Bitcoin, Home loan">
+      <label>Value in ₹ (leave 0 if you give a ticker + quantity)</label><input id="a_value" type="number">
+      <label>Live ticker (optional, Yahoo symbol: BTC-INR, EMAAR.AE, GOLDBEES.NS)</label><input id="a_ticker">
+      <label>Quantity (for ticker)</label><input id="a_qty" type="number" step="any">
+      <label>Currency of the ticker price</label><select id="a_currency"><option>INR</option><option>AED</option><option>USD</option></select>
+      <div class="btns" style="margin-top:10px"><button class="btn pri" onclick="saveAsset()">Save</button><button class="btn" onclick="clearAsset()">New</button></div>
+      <p class="mut small">Bank balances aren't sent by banks in a readable form (PDFs are password-locked, and India's Account Aggregator needs a licensed company). Type them here; tickers update themselves daily.</p>
+    </div>
+  </div>
+  <div class="card"><h2>All assets and loans</h2><div id="nwlist"></div></div>
+  <div class="card"><h2>Insurance premiums due (from Policy Tracker)</h2><div id="nwdue"></div></div>
+</section>
+
+<section class="tab" id="t-review">
+  <div class="kpis" id="rvk"></div>
+  <div class="card"><h2>Portfolio review: what to change</h2><div id="rvlist"></div></div>
+  <div class="grid2"><div class="card"><h2>Allocation vs target</h2><div id="rvalloc"></div></div>
+  <div class="card"><h2>Accounts found in your Gmail</h2><div id="rvfacts" class="small"></div></div></div>
+</section>
+
+<section class="tab" id="t-opps">
+  <div class="card"><h2>Beyond stocks & MFs: gold, bonds, REITs, UAE, global, crypto, AIF</h2><div id="opps"></div>
+  <p class="mut small">Trend view from 1-year prices (ACCUMULATE = uptrend, WATCH = mixed, AVOID = downtrend). Tax and access rules change: confirm before investing.</p></div>
+</section>
+
+<section class="tab" id="t-chat">
+  <div class="card"><h2>Vriddhi — your AI adviser</h2>
+    <p class="mut small" id="chatprov">Uses your free OmniAI engine first, then any AI key in .env. Ask about your money, or say "something is broken" and it will diagnose the app.</p>
+    <div class="chat" id="chatbox"></div>
+    <textarea id="cq" rows="2" placeholder="e.g. Should I move my Invesco regular plans to direct? How much can I put into UAE stocks?"></textarea>
+    <div class="btns" style="margin-top:8px"><button class="btn pri" id="cb" onclick="chat()">Send</button>
+      <button class="btn" onclick="chat(true)">🩺 Diagnose & repair the app</button><button class="btn" onclick="post('/api/chat/clear').then(load)">Clear chat</button></div>
+    <div id="doctor" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section class="tab" id="t-trade">
+  <div class="kpis" id="tkpis"></div>
+  <div class="card"><h2>Trading controls</h2>
+    <div class="btns">
+      <button class="btn pri" onclick="job('trade')">▶ Start trading day (runs until 15:30)</button>
+      <button class="btn red" onclick="post('/api/stop').then(load)">■ EMERGENCY STOP</button>
+      <button class="btn" onclick="post('/api/resume').then(load)">Resume</button>
+    </div>
+    <div id="limits" class="mut small" style="margin-top:10px"></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Open positions (bot-managed)</h2><div id="positions"></div></div>
+    <div class="card"><h2>Buy candidates (rules + AI)</h2><div id="cands"></div></div>
+  </div>
+  <div class="card"><h2>Closed trades</h2><div id="closed"></div></div>
+</section>
+
+<section class="tab" id="t-ai">
+  <div class="card"><h2>Ask all AIs a question</h2>
+    <textarea id="q" rows="2" placeholder="e.g. Should I reduce Canara HSBC Life? Where should my next ₹50,000 go?"></textarea>
+    <div class="btns" style="margin-top:8px"><button class="btn pri" id="askb" onclick="ask()">Ask Claude, ChatGPT &amp; Gemini</button></div>
+    <div id="answers" class="grid2" style="margin-top:12px"></div>
+  </div>
+  <div class="card"><h2>Latest council verdict</h2><div id="council"></div></div>
+</section>
+
+<section class="tab" id="t-budget">
+  <div class="grid2">
+  <div class="card"><h2>My budget</h2>
+    <div id="bform"></div>
+    <div class="btns" style="margin-top:12px"><button class="btn pri" onclick="saveBudget()">Save &amp; build plan</button></div>
+  </div>
+  <div class="card"><h2>My investment plan</h2><div id="plan"></div></div>
+  </div>
+</section>
+
+<section class="tab" id="t-help">
+  <div class="card"><h2>Health check</h2><ul class="check" id="health"></ul></div>
+  <div class="card"><h2>Reports</h2><div id="reports"></div></div>
+  <div class="card"><h2>How to connect things (edit the <code>.env</code> file in Notepad)</h2>
+  <table>
+  <tr><th>Line in .env</th><th>What it unlocks</th><th>Where to get it</th></tr>
+  <tr><td>EMAIL_USER, EMAIL_APP_PASSWORD</td><td>Reading your statements from Gmail, and emailing the daily report</td><td>myaccount.google.com → Security → 2-Step Verification → App passwords</td></tr>
+  <tr><td>STATEMENT_PAN</td><td>Opening statement PDFs, which are locked with your PAN</td><td>Your PAN, typed by you. It stays on this PC.</td></tr>
+  <tr><td>CAS_PASSWORD</td><td>CAMS/KFintech mutual fund statements (CAS)</td><td>The password you chose when you requested the CAS</td></tr>
+  <tr><td>ANTHROPIC_API_KEY</td><td>Claude on the AI council</td><td>console.anthropic.com</td></tr>
+  <tr><td>OPENAI_API_KEY</td><td>ChatGPT on the AI council</td><td>platform.openai.com</td></tr>
+  <tr><td>GEMINI_API_KEY</td><td>Gemini on the AI council</td><td>aistudio.google.com</td></tr>
+  <tr><td>BREEZE_API_KEY / SECRET</td><td>Live auto-trading (optional, ICICI Direct only)</td><td>api.icicidirect.com</td></tr>
+  </table>
+  <p class="mut small">After you edit .env, click any button. The new keys are picked up automatically.</p></div>
+</section>
+
+<div class="foot">ArthaVriddhi runs on this PC (phone access only with your PIN). It is not a SEBI-registered adviser, and the AI and rule-based outputs are suggestions, not guarantees. A stop-loss limits a loss but can't prevent one, because prices can gap past it. You make the final decision on every investment.</div>
+</main>
+<script>
+const TABS=[["home","Home"],["networth","Net Worth"],["review","Review"],["portfolio","Portfolio"],["mf","Mutual Funds"],["opps","Opportunities"],["chat","Vriddhi AI"],["trade","Trading"],["ai","AI Council"],["budget","Budget"],["help","Settings & Help"]];
+let S={},cur=location.hash.slice(1)||"home";
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=x=>x==null||isNaN(x)?"-":(x<0?"-₹":"₹")+Math.abs(Math.round(x)).toLocaleString("en-IN");
+const tag=t=>t?`<span class="tag ${esc(String(t).split(" ")[0].toUpperCase())}">${esc(String(t).toUpperCase())}</span>`:"-";
+$("nav").innerHTML=TABS.map(([k,l])=>`<button data-k="${k}" onclick="show('${k}')">${l}</button>`).join("");
+function show(k){cur=k;location.hash=k;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id=="t-"+k));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.k==k))}
+async function post(u,b){const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json","X-InvestBot":"1"},body:JSON.stringify(b||{})});return r.json()}
+async function job(n){const r=await post("/api/job/"+n);if(!r.started)alert("Another task is still running — please wait.");load()}
+function openReport(){if(S.reports&&S.reports.length)window.open("/reports/"+S.reports[0]);else alert("No report yet. Run the daily check first.")}
+async function ask(){const q=$("q").value.trim();if(!q)return;$("askb").disabled=true;$("answers").innerHTML="<p class='mut'>Asking… (up to 1 minute)</p>";
+ try{const r=await post("/api/ask",{q});$("answers").innerHTML=r.error?`<div class="warn">${esc(r.error)}</div>`:Object.entries(r.answers||{}).map(([n,a])=>`<div><h3>${esc(n)}</h3><div class="ans">${esc(a)}</div></div>`).join("")||"<div class='warn'>No AI keys set. See Settings &amp; Help.</div>"}finally{$("askb").disabled=false}}
+const BQ=[["age","Age",""],["monthly_income","Monthly take-home income (₹)",""],["monthly_expenses","Monthly household expenses (₹)",""],["monthly_emi","Monthly EMIs (₹)",""],
+ ["emergency_fund","Emergency fund already saved (₹)",""],["lump_sum","Lump sum available to invest now (₹)",""],["horizon_years","Investment horizon (years)",""],
+ ["drop_reaction","If your portfolio fell 20% in a month",[[1,"I'd sell everything"],[2,"I'd wait"],[3,"I'd buy more"]]],
+ ["experience","Trading experience",[[1,"None"],[2,"Some"],[3,"Active trader, 3+ years"]]],["has_insurance","Health + term insurance?",[[1,"Yes"],[0,"No"]]],
+ ["trading_capital_override","Trading capital for the bot (₹, optional override)",""]];
+function budgetForm(){const a=(S.budget||{}).answers||{},ov=(S.budget||{}).override||"";
+ $("bform").innerHTML=BQ.map(([k,l,o])=>`<label>${l}</label>`+(o?`<select id="b_${k}">${o.map(([v,t])=>`<option value="${v}" ${a[k]==v?"selected":""}>${t}</option>`).join("")}</select>`
+ :`<input id="b_${k}" type="number" value="${k=="trading_capital_override"?ov:(a[k]??"")}">`)).join("")}
+async function saveBudget(){const b={};for(const[k]of BQ)b[k]=$("b_"+k).value||0;const r=await post("/api/budget",b);if(r.error)alert(r.error);load()}
+function render(){
+ $("now").textContent=S.now+" · mode "+S.mode.trading_mode.toUpperCase()+(S.stopped?" · STOPPED":"");
+ const j=S.job;$("job").style.display=j.status=="idle"?"none":"block";$("job").className="job"+(j.status=="error"?" err":"");
+ $("job").innerHTML=j.status=="running"?`⏳ <b>${esc(j.name)}</b>: ${esc(j.step)}…`:j.status=="error"?`✖ <b>${esc(j.name)}</b> failed: ${esc(j.error)}`:`✔ <b>${esc(j.name)}</b> finished ${esc(j.finished)}`;
+ const pf=S.portfolio||{},H=pf.holdings||[],tot=pf.live_total||pf.total_value||0,A=S.analysis||{},C=S.council||{},cons=C.consensus||{},sig=A.signals||{};
+ const rg=(A.regime||{}).regime||"not checked",mood=(A.mood||{}).label||"-";
+ $("kpis").innerHTML=[["Portfolio value",inr(tot)],["Holdings",H.length],["Market trend",rg.toUpperCase()],["News mood",mood],["AI council",(C.members||[]).join(", ")||"not run"],["Last analysis",A.at||"never"]].map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${esc(b)}</b></div>`).join("");
+ // actions
+ const act=[];
+ H.forEach(h=>{const v=h.live_value||h.value,w=tot?v/tot*100:0;if(w>25)act.push(`<div class="warn"><b>${esc(h.name)}</b> is ${w.toFixed(0)}% of your portfolio. That's a lot riding on one stock, so consider spreading it out.</div>`)});
+ Object.entries(cons).forEach(([s,c])=>{if(c.decision!="HOLD")act.push(`<div>${tag(c.decision)} <b>${esc(s)}</b> <span class="mut small">AI ${esc(c.agree)} · rules ${esc(c.rule)}</span></div>`)});
+ (A.mf_review||[]).forEach(r=>{if(r.advice!="HOLD")act.push(`<div>${tag(r.advice)} <b>${esc(r.name)}</b> <span class="mut small">${esc((r.why||[]).slice(-1)[0])}</span></div>`)});
+ (C.warnings||[]).slice(0,4).forEach(w=>act.push(`<div class="warn small">${esc(w)}</div>`));
+ $("actions").innerHTML=act.join("")||"<p class='mut'>Nothing to do yet. Run the daily check.</p>";
+ const hl=S.health||[];
+ $("setup").innerHTML=hl.filter(x=>!x.ok&&x.level!="info").map(x=>`<li class="${x.level=="must"?"no":"nice"}"><b>${esc(x.item)}</b><br><span class="small mut">${esc(x.fix)}</span></li>`).join("")||"<li class='ok'>All set</li>";
+ $("health").innerHTML=hl.map(x=>`<li class="${x.ok?"ok":x.level=="must"?"no":"nice"}">${esc(x.item)}${x.fix?`<br><span class="small mut">${esc(x.fix)}</span>`:""}</li>`).join("");
+ $("news").innerHTML=(S.news||[]).map(n=>`<div><span class="${n.sentiment>0?"pos":n.sentiment<0?"neg":"mut"}">●</span> <a href="${esc(n.link)}" target="_blank">${esc(n.title)}</a> <span class="mut small">${esc(n.source)}</span></div>`).join("")||"<p class='mut'>Run the daily check to scan the news.</p>";
+ // portfolio
+ $("pfsrc").innerHTML=(pf.sources||[]).map(s=>`${esc(s.source)}: as on ${esc(s.as_on||s.date)} (${s.holdings} items)`).join(" · ")+(pf.priced_at?` · prices updated ${esc(pf.priced_at)}`:"");
+ $("pfwarn").innerHTML=(pf.problems||[]).map(p=>`<div class="warn small">${esc(p)}</div>`).join("");
+ $("pf").innerHTML=H.length?`<table><tr><th>Holding</th><th>Qty</th><th>Price</th><th>Value</th><th>Weight</th><th>Rules</th><th>AI council</th></tr>`+
+  H.slice().sort((a,b)=>(b.live_value||b.value)-(a.live_value||a.value)).map(h=>{const v=h.live_value||h.value,w=tot?v/tot*100:0,k=(h.symbol||h.name).toUpperCase(),c=cons[k]||{},s=sig[h.symbol]||{};
+  return `<tr><td><b>${esc(h.name)}</b><br><span class="mut small">${esc(h.symbol||h.type)} · ${esc(h.account)}</span></td><td>${h.qty}</td><td>${h.ltp?h.ltp.toFixed(2):h.rate}</td><td>${inr(v)}</td>
+  <td>${w.toFixed(1)}%<div class="bar"><i style="width:${Math.min(100,w)}%"></i></div></td><td>${tag(s.action)} ${s.score??""}<br><span class="mut small">${esc((s.reasons||[]).slice(0,2).join("; "))}</span></td>
+  <td>${tag(c.decision)} ${esc(c.agree||"")}${(c.reasons||[]).length?`<details><summary class="small">why</summary><div class="small">${c.reasons.map(esc).join("<br>")}</div></details>`:""}</td></tr>`}).join("")+"</table>"
+  :"<p class='mut'>No holdings yet. Connect Gmail in .env (see Settings &amp; Help), then click <b>Sync portfolio from Gmail</b>.</p>";
+ // MF
+ $("mfmine").innerHTML=(A.mf_review||[]).length?`<table><tr><th>Fund</th><th>Value</th><th>Gain</th><th>Advice</th><th>Why</th></tr>`+A.mf_review.map(r=>`<tr><td>${esc(r.name)}<br><span class="mut small">${esc(r.category||"")}</span></td><td>${inr(r.value)}</td><td class="${(r.gain||0)>=0?"pos":"neg"}">${inr(r.gain)}</td><td>${tag(r.advice)}</td><td class="small">${esc((r.why||[]).join("; "))}${r.target?`<br><b>Switch to:</b> ${esc(r.target.name)}`:""}</td></tr>`).join("")+"</table>":`<p class='mut'>${esc(A.mf_error||"Run the daily check.")}</p>`;
+ const f=v=>v==null?"-":v.toFixed(1)+"%";
+ $("mftop").innerHTML=Object.keys(A.mf_top||{}).length?`<table><tr><th>Category</th><th>Fund</th><th>1y</th><th>3y</th><th>5y</th><th>Max fall 3y</th><th>Score</th></tr>`+Object.entries(A.mf_top).map(([c,rows])=>rows.map((r,i)=>`<tr><td>${i?"":esc(c)}</td><td>${esc(r.name)}</td><td>${f(r.r1)}</td><td>${f(r.r3)}</td><td>${f(r.r5)}</td><td>${f(r.mdd3)}</td><td>${r.score}</td></tr>`).join("")).join("")+"</table>":"<p class='mut'>Run the daily check.</p>";
+ // trading
+ const rs=S.risk_state||{},pn=S.pnl||{},plan=(S.budget||{}).plan||{};
+ $("tkpis").innerHTML=[["Mode",S.mode.trading_mode.toUpperCase()],["Trading capital",inr(plan.trading_capital)],["Realized P&L",inr(pn.realized_total)],["Kill switch",rs.killed?"ON":"off"],["Emergency stop",S.stopped?"ON":"off"]].map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${esc(b)}</b></div>`).join("");
+ const r=S.risk;$("limits").innerHTML=`Hard limits: max ${r.risk_per_trade_pct}% loss per trade · max ${r.max_position_pct}% in one stock · the bot stops for the day at a ${r.max_daily_loss_pct}% daily loss · no new buys after an ${r.max_drawdown_pct}% drawdown · new buys need an AI council BUY. `+(S.mode.trading_mode=="paper"?"<b>Paper mode:</b> real prices, simulated money.":"<b>LIVE mode: real orders.</b>");
+ const P=Object.entries(S.positions||{});$("positions").innerHTML=P.length?`<table><tr><th>Symbol</th><th>Type</th><th>Qty</th><th>Entry</th><th>Stop</th></tr>`+P.map(([k,m])=>`<tr><td>${esc(k)}</td><td>${esc(m.kind)}</td><td>${m.qty}</td><td>${m.entry.toFixed(2)}</td><td>${m.stop.toFixed(2)}</td></tr>`).join("")+"</table>":"<p class='mut'>No open positions.</p>";
+ const cand=Object.values(sig).filter(s=>s.action=="buy");$("cands").innerHTML=cand.length?cand.map(s=>`<div>${tag("BUY")} <b>${esc(s.symbol)}</b> score ${s.score} · AI ${tag((cons[s.symbol]||{}).decision||"-")}<br><span class="mut small">${esc((s.reasons||[]).slice(0,3).join("; "))} · stop ${s.stop?.toFixed?.(2)}</span></div>`).join(""):"<p class='mut'>No stock passes the buy rules today.</p>";
+ const hist=(pn.history||[]).slice(-20).reverse();$("closed").innerHTML=hist.length?`<table><tr><th>When</th><th>Symbol</th><th>Qty</th><th>Entry</th><th>Exit</th><th>P&L</th></tr>`+hist.map(h=>`<tr><td>${esc(h.date)}</td><td>${esc(h.symbol)}</td><td>${h.qty}</td><td>${h.entry.toFixed(2)}</td><td>${h.exit.toFixed(2)}</td><td class="${h.pnl>=0?"pos":"neg"}">${inr(h.pnl)}</td></tr>`).join("")+"</table>":"<p class='mut'>No trades yet.</p>";
+ // council
+ $("council").innerHTML=C.ok?`<p class="mut small">Asked ${esc(C.asked)} · ${esc((C.members||[]).join(", "))}</p>`+Object.entries(C.market_views||{}).map(([n,v])=>`<p><b>${esc(n)}:</b> ${esc(v)}</p>`).join("")+
+  ((C.advice||[]).length?"<h3>Advice</h3><ul>"+C.advice.map(a=>`<li>${esc(a)}</li>`).join("")+"</ul>":"")+
+  `<h3>Votes</h3><table><tr><th>Symbol</th><th>Decision</th><th>Votes</th><th>Rules</th></tr>`+Object.entries(cons).map(([s,c])=>`<tr><td>${esc(s)}</td><td>${tag(c.decision)} ${esc(c.agree)}</td><td class="small">${Object.entries(c.votes).map(([n,v])=>esc(n)+": "+esc(v)).join(" · ")}</td><td>${esc(c.rule)}</td></tr>`).join("")+"</table>"
+  :`<p class='mut'>${esc(C.error||"Not run yet. Add AI keys in .env, then click 'Ask the AI council'.")}</p>`;
+ // budget
+ if(!document.activeElement||!document.activeElement.id?.startsWith("b_"))budgetForm();
+ $("plan").innerHTML=plan.profile?`<p>Profile: <b>${esc(plan.profile.toUpperCase())}</b> · invest <b>${inr(plan.monthly_invest)}/month</b> · lump sum now <b>${inr(plan.lump_investable)}</b> · trading capital <b>${inr(plan.trading_capital)}</b></p><table><tr><th>Bucket</th><th>%</th><th>Lump sum</th><th>Monthly</th></tr>`+Object.entries(plan.buckets).map(([k,b])=>`<tr><td>${esc(k)}</td><td>${b.pct}%</td><td>${inr(b.lump)}</td><td>${inr(b.monthly)}</td></tr>`).join("")+"</table>"+(plan.notes||[]).map(n=>`<div class="warn small">${esc(n)}</div>`).join(""):"<p class='mut'>Fill in the form and save.</p>";
+ $("reports").innerHTML=(S.reports||[]).map(r=>`<div><a href="/reports/${encodeURIComponent(r)}" target="_blank">${esc(r)}</a></div>`).join("")||"<p class='mut'>None yet.</p>";
+}
+
+const sevtag=s=>`<span class="sev ${s}">${s.toUpperCase()}</span>`;
+function renderWealth(){
+ const N=S.networth||{},cls=N.classes||{};
+ if(!$("a_cls").options.length)$("a_cls").innerHTML=Object.entries(cls).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
+ const h=N.history||[],d=h.length>1?h[h.length-1].net-h[h.length-2].net:null;
+ $("nwk").innerHTML=[["Net worth",inr(N.net)],["Total assets",inr(N.gross)],["Loans",inr(N.liabilities)],["Change (last update)",d==null?"-":inr(d)],["Updated",N.at||"never"]].map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${esc(b)}</b></div>`).join("");
+ const bc=N.by_class||{},g=N.gross||1;
+ $("nwclass").innerHTML=Object.keys(bc).length?`<table>`+Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${inr(v)}</td><td style="width:40%"><div class="bar"><i style="width:${v/g*100}%"></i></div></td><td>${(v/g*100).toFixed(1)}%</td></tr>`).join("")+"</table>":"<p class='mut'>Click 💰 on Home to compute.</p>";
+ $("nwlist").innerHTML=`<table><tr><th>Asset</th><th>Type</th><th>Value</th><th>Live</th><th>Updated</th><th></th></tr>`+(N.assets||[]).map(a=>`<tr><td>${esc(a.name)}</td><td class="small">${esc(cls[a.cls]||a.cls)}</td><td class="${a.cls=="loan"?"neg":""}">${inr(a.value)}</td><td class="small mut">${esc(a.ticker||"")} ${esc(a.live||"")}</td><td class="small mut">${esc(a.updated||"")}</td><td><button class="btn" onclick='editAsset(${a.id})'>Edit</button> <button class="btn" onclick='delAsset(${a.id})'>✕</button></td></tr>`).join("")+"</table>";
+ const due=(N.insurance||{}).due||[];
+ $("nwdue").innerHTML=due.length?`<table><tr><th>Date</th><th>Insurer</th><th>Policy</th><th>Amount</th></tr>`+due.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.insurer)}</td><td>${esc(x.policy)}</td><td>${inr(x.amount)}</td></tr>`).join("")+"</table>":"<p class='mut'>Policy Tracker data not found.</p>";
+ const cv=$("nwchart");if(cv&&h.length>1){const c=cv.getContext("2d"),W=cv.width=cv.clientWidth,H=cv.height,v=h.map(x=>x.net),mn=Math.min(...v),mx=Math.max(...v)||1;c.clearRect(0,0,W,H);c.strokeStyle="#3b5bdb";c.lineWidth=2;c.beginPath();v.forEach((y,i)=>{const X=i/(v.length-1)*W,Y=H-8-(y-mn)/((mx-mn)||1)*(H-16);i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke()}
+ const R=S.review||{},F=R.findings||[];
+ $("rvk").innerHTML=[["Health score",(R.score??"-")+"/100"],["High",F.filter(f=>f.severity=="high").length],["Medium",F.filter(f=>f.severity=="medium").length],["Low",F.filter(f=>f.severity=="low").length],["Reviewed",R.at||"never"]].map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${esc(b)}</b></div>`).join("");
+ $("rvlist").innerHTML=F.length?`<table><tr><th>Severity</th><th>Area</th><th>Finding</th><th>What to do</th></tr>`+F.map(f=>`<tr><td>${sevtag(f.severity)}</td><td>${esc(f.area)}</td><td><b>${esc(f.title)}</b><br><span class="small mut">${esc(f.why)}</span></td><td class="small">${esc(f.action)}</td></tr>`).join("")+"</table>":"<p class='mut'>Click 💰 on Home to run the review.</p>";
+ const AL=R.allocation||{};$("rvalloc").innerHTML=Object.keys(AL).length?`<table><tr><th>Bucket</th><th>You</th><th>Target</th></tr>`+Object.entries(AL).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.have_pct}%</td><td>${v.target_pct}%</td></tr>`).join("")+"</table>":"<p class='mut'>Needs net worth values and your age (Budget tab).</p>";
+ const FA=R.facts||{};$("rvfacts").innerHTML=Object.entries(FA).map(([k,v])=>`<p><b>${esc(k.replace("_"," "))}:</b> ${v.map(esc).join(" · ")}</p>`).join("");
+ const O=(S.opps||{}).items||[];
+ $("opps").innerHTML=O.length?`<table><tr><th>Class</th><th>Instrument</th><th>View</th><th>3m</th><th>1y</th><th>How / min</th><th>Tax · risk</th></tr>`+O.map(o=>`<tr><td>${esc(o.class)}</td><td><b>${esc(o.name)}</b><br><span class="mut small">${esc(o.ticker||"")} ${o.price?o.price:""}</span></td><td>${o.view?tag(o.view):"-"}</td><td>${o.r3m??"-"}%</td><td>${o.r1y??"-"}%</td><td class="small">${esc(o.how)}<br><b>Min:</b> ${esc(o.min)}</td><td class="small">${esc(o.tax)}<br><span class="neg">${esc(o.risk)}</span></td></tr>`).join("")+"</table>":"<p class='mut'>Click 💰 on Home to scan.</p>";
+ const CH=S.chat||[];if(!chatBusy)$("chatbox").innerHTML=CH.map(m=>`<div class="msg ${m.role}">${esc(m.content)}${(m.repairs||[]).map(r=>`<br><button class="btn" onclick="repair('${r}')">Run repair: ${esc(r)}</button>`).join("")}${m.provider?`<div class="small mut">${esc(m.provider)} · ${esc(m.at)}</div>`:""}</div>`).join("")||"<p class='mut'>Ask me anything about your money.</p>";
+}
+let chatBusy=false;
+async function chat(doc){const q=$("cq").value.trim()||(doc?"Check the app for errors and tell me how to fix them.":"");if(!q)return;chatBusy=true;$("cb").disabled=true;
+ $("chatbox").innerHTML+=`<div class="msg user">${esc(q)}</div><div class="msg assistant mut">Thinking…</div>`;$("cq").value="";
+ if(doc){const d=await post("/api/diagnose");$("doctor").innerHTML=(d.causes||[]).map(c=>`<div class="warn"><b>${esc(c.problem)}</b> — ${esc(c.fix)} ${c.repair?`<button class="btn" onclick="repair('${c.repair}')">Fix it</button>`:""}</div>`).join("")||"<p class='mut'>No known problem found in the logs.</p>"}
+ try{const r=await post("/api/chat",{q,doctor:!!doc});if(r.error)alert(r.error)}finally{chatBusy=false;$("cb").disabled=false;load()}}
+async function repair(id){if(!confirm("Run repair: "+id+"?"))return;const r=await post("/api/repair",{id});alert(r.msg||r.error);load()}
+function clearAsset(){["a_id","a_name","a_value","a_ticker","a_qty"].forEach(k=>$(k).value="");$("a_currency").value="INR"}
+function editAsset(id){const a=(S.networth.assets||[]).find(x=>x.id==id);if(!a)return;$("a_id").value=a.id;$("a_cls").value=a.cls;$("a_name").value=a.name;$("a_value").value=a.value||"";$("a_ticker").value=a.ticker||"";$("a_qty").value=a.qty||"";$("a_currency").value=a.currency||"INR";$("a_name").focus()}
+async function saveAsset(){const b={id:$("a_id").value||null,cls:$("a_cls").value,name:$("a_name").value,value:$("a_value").value||0,ticker:$("a_ticker").value.trim()||null,qty:$("a_qty").value,currency:$("a_currency").value};if(!b.name)return alert("Name?");const r=await post("/api/asset",b);if(r.error)alert(r.error);clearAsset();load()}
+async function delAsset(id){if(confirm("Remove this entry?")){await post("/api/asset/delete",{id});load()}}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+async function load(){try{S=await (await fetch("/api/state")).json();if(S.error){$("job").style.display="block";$("job").textContent=S.error;return}render();renderWealth()}catch(e){console.error(e)}}
+show(cur);load();setInterval(()=>{if(S.job&&S.job.status=="running")load()},2500);setInterval(load,60000);
+</script></body></html>

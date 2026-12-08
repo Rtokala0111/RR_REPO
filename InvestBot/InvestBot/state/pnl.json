@@ -1,0 +1,23 @@
+{
+  "realized_total": -1822.622679430117,
+  "history": [
+    {
+      "date": "2026-12-08 02:23",
+      "symbol": "INFY",
+      "kind": "delivery",
+      "qty": 25,
+      "entry": 1116.8383071772046,
+      "exit": 1043.9334,
+      "pnl": -1822.62
+    },
+    {
+      "date": "2026-12-08 02:23",
+      "symbol": "RELIANCE",
+      "kind": "intraday",
+      "qty": 88,
+      "entry": 321.1027991888959,
+      "exit": 321.1027991888959,
+      "pnl": 0.0
+    }
+  ]
+}

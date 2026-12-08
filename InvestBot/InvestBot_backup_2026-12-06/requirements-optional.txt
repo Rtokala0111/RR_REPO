@@ -1,0 +1,2 @@
+casparser>=0.7
+breeze-connect>=1.0.60

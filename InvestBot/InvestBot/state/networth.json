@@ -1,0 +1,146 @@
+{
+  "at": "2026-12-08 10:27",
+  "gross": 15534151,
+  "liabilities": 0,
+  "net": 15534151,
+  "by_class": {
+    "equity (demat)": 507652,
+    "mutual funds": 99272,
+    "bonds / NCDs (demat)": 393202,
+    "sovereign gold bonds (demat)": 13122,
+    "insurance (surrender/fund value)": 14520904
+  },
+  "by_bucket": {
+    "equity": 606924,
+    "debt": 393202,
+    "gold": 13122,
+    "insurance": 14520904
+  },
+  "insurance": {
+    "value": 14520904.0,
+    "at": "2026-12-06T09:31:30.151Z",
+    "due": [
+      {
+        "insurer": "SBI Life",
+        "policy": "xx1404",
+        "date": "2026-12-09",
+        "amount": 12500,
+        "kind": "Premium"
+      },
+      {
+        "insurer": "HDFC Life",
+        "policy": "xx3053",
+        "date": "2026-12-10",
+        "amount": 10500,
+        "kind": "Premium"
+      },
+      {
+        "insurer": "Bajaj Life",
+        "policy": "xx2906",
+        "date": "2026-12-10",
+        "amount": 10000,
+        "kind": "Premium"
+      },
+      {
+        "insurer": "Tata AIA Life",
+        "policy": "xx5823",
+        "date": "2026-12-11",
+        "amount": 12362,
+        "kind": "Premium"
+      },
+      {
+        "insurer": "HDFC Life",
+        "policy": "xx6821",
+        "date": "2026-12-17",
+        "amount": 35000,
+        "kind": "Premium"
+      },
+      {
+        "insurer": "HDFC Life",
+        "policy": "xx3213",
+        "date": "2026-12-19",
+        "amount": 5000,
+        "kind": "Premium"
+      },
+      {
+        "insurer": "HDFC Life",
+        "policy": "xx1933",
+        "date": "2026-12-23",
+        "amount": 12000,
+        "kind": "Premium"
+      },
+      {
+        "insurer": "Tata AIA Life",
+        "policy": "xx1630",
+        "date": "2026-12-23",
+        "amount": 2000000,
+        "kind": "Premium"
+      },
+      {
+        "insurer": "HDFC Life",
+        "policy": "xx6767",
+        "date": "2026-12-25",
+        "amount": 6000,
+        "kind": "Premium"
+      },
+      {
+        "insurer": "PNB MetLife",
+        "policy": "xx3061",
+        "date": "2026-12-27",
+        "amount": 4181.72,
+        "kind": "Premium"
+      },
+      {
+        "insurer": "PNB MetLife",
+        "policy": "xx2732",
+        "date": "2026-12-27",
+        "amount": 5554,
+        "kind": "Premium"
+      },
+      {
+        "insurer": "Aditya Birla Sun Life Insurance",
+        "policy": "xx5152",
+        "date": "2026-12-28",
+        "amount": 5324.16,
+        "kind": "Premium"
+      },
+      {
+        "insurer": "SBI Life",
+        "policy": "xx0909",
+        "date": "2026-12-30",
+        "amount": 6277,
+        "kind": "Premium"
+      },
+      {
+        "insurer": "SBI Life",
+        "policy": "xx3806",
+        "date": "2026-12-30",
+        "amount": 20000,
+        "kind": "Premium"
+      },
+      {
+        "insurer": "Generali Central",
+        "policy": "xx8750",
+        "date": "2026-12-30",
+        "amount": 9063,
+        "kind": "Premium"
+      }
+    ],
+    "file": "C:\\Users\\raghurammtk\\Documents\\Insurance - RR\\PolicyTracker Data\\data_users_local_digest.json"
+  },
+  "missing": [
+    "HDFC Bank savings",
+    "ICICI Bank savings",
+    "SBI savings",
+    "Kotak A/c X1705 savings",
+    "Kotak A/c X2015 savings",
+    "IDFC First savings",
+    "IndusInd savings",
+    "RBL savings",
+    "PNB savings",
+    "HDFC Bank fixed deposits (Nizamabad)",
+    "NPS (Protean)",
+    "Gold / Sovereign Gold Bonds",
+    "Property (home / plots)"
+  ]
+}

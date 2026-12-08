@@ -1,0 +1,19 @@
+model_list:
+  - model_name: github-gpt-4o
+    litellm_params:
+      model: openai/gpt-4o
+      api_base: https://models.github.ai/inference
+      api_key: os.environ/GITHUB_TOKEN
+  - model_name: github-deepseek-r1
+    litellm_params:
+      model: openai/DeepSeek-R1
+      api_base: https://models.github.ai/inference
+      api_key: os.environ/GITHUB_TOKEN
+  - model_name: gemini-free
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+  - model_name: groq-llama-70b
+    litellm_params:
+      model: groq/llama-3.3-70b-versatile
+      api_key: os.environ/GROQ_API_KEY

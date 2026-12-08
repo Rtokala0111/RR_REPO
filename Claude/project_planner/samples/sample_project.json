@@ -1,0 +1,33 @@
+{
+ "info": {"name": "Acme S/4HANA Finance & Logistics", "customer": "Acme Manufacturing", "sow_ref": "SOW-2026-014",
+  "project_type": "SAP S/4HANA Implementation", "methodology": "SAP Activate", "start_date": "2027-01-04",
+  "end_date": "2027-07-30", "go_live": "", "currency": "USD", "hours_per_day": 8, "is_sap": true, "s_user": "S00XXXXXXX",
+  "landscape": "DEV-QAS-PRD (S/4HANA 2025)", "summary": "Greenfield S/4HANA for FI/CO/MM/SD with 2 plants"},
+ "delivery_manager": {"name": "Priya Sharma", "email": "priya@vendor.com", "phone": "+1 555 0100"},
+ "resources": [
+  {"name": "Rahul Mehta", "role": "PM", "org": "Vendor", "module": "", "email": "rahul@vendor.com", "allocation": 100},
+  {"name": "Anita Rao", "role": "SA", "org": "Vendor", "module": "", "allocation": 50},
+  {"name": "Kiran FI", "role": "FUNC", "org": "Vendor", "module": "FI, CO", "allocation": 100},
+  {"name": "Maya MM", "role": "FUNC", "org": "Vendor", "module": "MM", "allocation": 100},
+  {"name": "Sam SD", "role": "FUNC", "org": "Vendor", "module": "SD", "allocation": 100},
+  {"name": "Dev ABAP", "role": "TECH", "org": "Vendor", "module": "ABAP", "allocation": 100},
+  {"name": "Bala Basis", "role": "BASIS", "org": "Vendor", "module": "Basis", "allocation": 30},
+  {"name": "John Sponsor", "role": "CUST_SPONSOR", "org": "Customer"},
+  {"name": "Lisa CustPM", "role": "CUST_PM", "org": "Customer"},
+  {"name": "Tom KeyUser", "role": "CUST_KU", "org": "Customer", "module": "FI, MM, SD"}
+ ],
+ "modules": [{"code": "FI", "size": "Large"}, {"code": "CO", "size": "Medium"}, {"code": "MM", "size": "Medium"}, {"code": "SD", "size": "Medium"}],
+ "ricefw": [
+  {"id": "I-001", "type": "I", "description": "Bank statement interface", "module": "FI", "complexity": "High"},
+  {"id": "F-001", "type": "F", "description": "Invoice form", "module": "SD", "complexity": "Medium"},
+  {"id": "R-001", "type": "R", "description": "Vendor ageing report", "module": "FI", "complexity": "Low"},
+  {"id": "C-001", "type": "C", "description": "Open PO migration", "module": "MM", "complexity": "Medium"}
+ ],
+ "test_ownership": {"UT": {"author": "Vendor", "executor": "Vendor"}, "SIT": {"author": "Vendor", "executor": "Vendor"},
+  "UAT": {"author": "Customer", "executor": "Customer"}},
+ "phases": [], "milestones": [{"name": "Payment M1 - Design sign-off", "date": "2027-03-15", "payment_pct": 20}],
+ "pcrs": [{"id": "PCR-01", "title": "Add EWM basic warehouse", "date": "2027-04-01", "extend_days": 14, "added_effort_days": 25}],
+ "rom": {"contingency_pct": 15, "buffer_pct": 10},
+ "tasks": [], "qadri": [], "sap_notes": [{"number": "2399707", "title": "Example note", "qadri_id": "Q-003", "relevance": "Example"}],
+ "cutover": [], "test_scripts": {}
+}

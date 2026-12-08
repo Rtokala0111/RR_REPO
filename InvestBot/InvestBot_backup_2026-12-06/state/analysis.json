@@ -1,0 +1,540 @@
+{
+  "at": "2026-12-06 15:13",
+  "regime": {
+    "regime": "bull",
+    "risk_scale": 1.0,
+    "nifty": 25698.900390625,
+    "vol": 18.49013432875149,
+    "notes": [
+      "Nifty 25,699 | 50-EMA 24,495 | 200-DMA 24,004 | 20d vol 18.5%"
+    ]
+  },
+  "signals": {
+    "RELIANCE": {
+      "action": "hold",
+      "score": 44,
+      "reasons": [
+        "above 200-DMA",
+        "3-month return +2.2%",
+        "RSI 54 healthy (not overbought)",
+        "volume above average"
+      ],
+      "ltp": 1341.5999755859375,
+      "atr": 28.875966780358304,
+      "stop": 1283.8480420252208,
+      "rsi": 54.112793396639596,
+      "symbol": "RELIANCE",
+      "held": false
+    },
+    "HDFCBANK": {
+      "action": "hold",
+      "score": 60,
+      "reasons": [
+        "uptrend (price > 50-EMA > 200-DMA)",
+        "3-month return +23.0%",
+        "outperforming Nifty by 15.6%"
+      ],
+      "ltp": 862.0999755859375,
+      "atr": 19.785463045528576,
+      "stop": 822.5290494948804,
+      "rsi": 67.85278054724908,
+      "symbol": "HDFCBANK",
+      "held": false
+    },
+    "ICICIBANK": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "ICICIBANK",
+      "held": false
+    },
+    "INFY": {
+      "action": "hold",
+      "score": 50,
+      "reasons": [
+        "above 200-DMA",
+        "3-month return +2.7%",
+        "RSI 56 healthy (not overbought)",
+        "MACD momentum rising"
+      ],
+      "ltp": 1171.300048828125,
+      "atr": 34.77739957085798,
+      "stop": 1101.7452496864091,
+      "rsi": 56.129325839947384,
+      "symbol": "INFY",
+      "held": false
+    },
+    "TCS": {
+      "action": "buy",
+      "score": 72,
+      "reasons": [
+        "uptrend (price > 50-EMA > 200-DMA)",
+        "3-month return +8.4%",
+        "RSI 57 healthy (not overbought)",
+        "outperforming Nifty by 1.0%"
+      ],
+      "ltp": 2546.0,
+      "atr": 75.86907173132586,
+      "stop": 2394.261856537348,
+      "rsi": 56.52269829743611,
+      "symbol": "TCS",
+      "held": false
+    },
+    "ITC": {
+      "action": "hold",
+      "score": 60,
+      "reasons": [
+        "above 200-DMA",
+        "3-month return +13.5%",
+        "RSI 61 healthy (not overbought)",
+        "outperforming Nifty by 6.0%"
+      ],
+      "ltp": 302.1499938964844,
+      "atr": 6.538327295237548,
+      "stop": 289.0733393060093,
+      "rsi": 60.87503412950893,
+      "symbol": "ITC",
+      "held": false
+    },
+    "LT": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "LT",
+      "held": false
+    },
+    "SBIN": {
+      "action": "buy",
+      "score": 75,
+      "reasons": [
+        "uptrend (price > 50-EMA > 200-DMA)",
+        "3-month return +10.4%",
+        "RSI 60 healthy (not overbought)",
+        "outperforming Nifty by 2.9%"
+      ],
+      "ltp": 1126.9000244140625,
+      "atr": 26.082050665133725,
+      "stop": 1074.7359230837951,
+      "rsi": 59.9675729209506,
+      "symbol": "SBIN",
+      "held": false
+    },
+    "BHARTIARTL": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "BHARTIARTL",
+      "held": false
+    },
+    "AXISBANK": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "AXISBANK",
+      "held": false
+    },
+    "KOTAKBANK": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "KOTAKBANK",
+      "held": false
+    },
+    "HINDUNILVR": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "HINDUNILVR",
+      "held": false
+    },
+    "BAJFINANCE": {
+      "action": "hold",
+      "score": 46,
+      "reasons": [
+        "uptrend (price > 50-EMA > 200-DMA)",
+        "3-month return +0.4%",
+        "RSI 49 healthy (not overbought)"
+      ],
+      "ltp": 1060.5,
+      "atr": 29.016123407213602,
+      "stop": 1002.4677531855727,
+      "rsi": 49.232205853171656,
+      "symbol": "BAJFINANCE",
+      "held": false
+    },
+    "MARUTI": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "MARUTI",
+      "held": false
+    },
+    "SUNPHARMA": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "SUNPHARMA",
+      "held": false
+    },
+    "TITAN": {
+      "action": "exit",
+      "score": 25,
+      "reasons": [
+        "above 200-DMA",
+        "volume above average"
+      ],
+      "ltp": 4575.0,
+      "atr": 116.87518328782599,
+      "stop": 4341.249633424348,
+      "rsi": 43.32257738286574,
+      "symbol": "TITAN",
+      "held": false
+    },
+    "ULTRACEMCO": {
+      "action": "hold",
+      "score": 48,
+      "reasons": [
+        "uptrend (price > 50-EMA > 200-DMA)",
+        "3-month return +4.2%",
+        "volume above average"
+      ],
+      "ltp": 11869.0,
+      "atr": 282.5079115281275,
+      "stop": 11303.984176943744,
+      "rsi": 44.28399251798472,
+      "symbol": "ULTRACEMCO",
+      "held": false
+    },
+    "NTPC": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "NTPC",
+      "held": false
+    },
+    "POWERGRID": {
+      "action": "exit",
+      "score": 25,
+      "reasons": [
+        "RSI 48 healthy (not overbought)",
+        "volume above average"
+      ],
+      "ltp": 261.54998779296875,
+      "atr": 7.108536190823173,
+      "stop": 247.3329154113224,
+      "rsi": 47.9886923095349,
+      "symbol": "POWERGRID",
+      "held": false
+    },
+    "ASIANPAINT": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "ASIANPAINT",
+      "held": false
+    },
+    "NIFTYBEES": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "NIFTYBEES",
+      "held": false
+    },
+    "GOLDBEES": {
+      "action": "exit",
+      "score": 15,
+      "reasons": [
+        "MACD momentum rising"
+      ],
+      "ltp": 102.55999755859375,
+      "atr": 2.0671564825769657,
+      "stop": 98.42568459343983,
+      "rsi": 33.88877345918726,
+      "symbol": "GOLDBEES",
+      "held": false
+    }
+  },
+  "portfolio": {
+    "holdings": [],
+    "sources": [],
+    "problems": [],
+    "total_value": 0,
+    "live_total": 0,
+    "priced_at": "2026-12-06 15:05"
+  },
+  "data_source": "Yahoo Finance",
+  "mf_review": [],
+  "mf_top": {},
+  "news": [
+    {
+      "title": "Bharti Airtel, Eternal among 8 largecap stocks Axis Securities sees rising up to 23%",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/bharti-airtel-eternal-among-8-largecap-stocks-axis-securities-sees-rising-up-to-23/slideshow/136496576.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "SpiceJet Q4 Results: Net loss widens to Rs 705 crore; fundraise to put airline on \u2018stable footing\u2019, says MD Ajay Singh",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/earnings/spicejet-posts-rs-1843-crore-net-loss-in-fy26-revenue-falls-12-yoy/articleshow/136495774.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": -1
+    },
+    {
+      "title": "2026 in crypto: What changed, what held up, and the road ahead for India",
+      "link": "https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/2026-in-crypto-what-changed-what-held-up-and-the-road-ahead-for-india/articleshow/136495657.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Bitcoin plunges below $42,000 for the first time in 3 years on AI-driven encryption fears",
+      "link": "https://economictimes.indiatimes.com/markets/cryptocurrency/bitcoin-tumbles-below-42000-on-ai-driven-encryption-fears/articleshow/136493011.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": -1
+    },
+    {
+      "title": "Wall Street's 23-hour trading shift: Opportunity or a risky bet?",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/wall-streets-23-hour-trading-shift-opportunity-or-a-risky-bet/videoshow/136483222.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Empower India among 4 penny stocks that crashed up to 71% in six months",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/empower-india-among-4-penny-stocks-that-crashed-up-to-71-in-six-months/slideshow/136493244.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": -1
+    },
+    {
+      "title": "Jensen Huang Grilled by US Senators: Confessions, Chip Smuggling &amp; Unanswered Questions",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/jensen-huang-grilled-by-us-senators-confessions-chip-smuggling-unanswered-questions/videoshow/136479101.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Wall Street's big money-makers: These 11 S&amp;P 500 stocks deliver up to 759% returns in 2026",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/wall-streets-big-money-makers-these-11-sampp-500-stocks-deliver-up-to-759-returns-in-2026/slideshow/136476634.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Concurrent Gainers: 4 stocks gain for 5 days in a row",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/concurrent-gainers-4-stocks-gain-for-5-days-in-a-row/slideshow/136474250.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 1
+    },
+    {
+      "title": "Coal India and Infosys among 5 stocks with highest dividend yield. Check details",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/coal-india-and-infosys-among-5-stocks-with-highest-dividend-yield-check-details/slideshow/136474106.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Weekly Winners! These 7 Nifty 500 stocks delivered double-digit returns of up to 24%",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/weekly-winners-these-7-nifty-500-stocks-delivered-double-digit-returns-of-up-to-24/slideshow/136472869.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Natural gas remains range-bound despite seasonal demand surge",
+      "link": "https://economictimes.indiatimes.com/markets/commodities/news/natural-gas-remains-range-bound-despite-seasonal-demand-surge/articleshow/136472420.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 1
+    },
+    {
+      "title": "LG Electronics, Dr Lal PathLabs among 7 mid and small cap stocks Axis Securities is bullish on, with up to 31% upside. Do you own any?",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/lg-electronics-dr-lal-pathlabs-among-7-mid-and-small-cap-stocks-axis-securities-is-bullish-on-with-up-to-31-upside-do-you-own-any/slideshow/136472185.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 1
+    },
+    {
+      "title": "In the wreckage of crypto, a warning for Wall Street\u2019s tech boom",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/in-the-wreckage-of-crypto-a-warning-for-wall-streets-tech-boom/articleshow/136471398.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": -1
+    },
+    {
+      "title": "Wall Street\u2019s 23-hour trading shift: What it means for investors and the risks ahead",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/wall-streets-23-hour-trading-shift-what-it-means-for-investors-and-the-risks-ahead/slideshow/136471294.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Sebi's new CAS rules kick in December 7: Here's what F&amp;O traders should know",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/sebis-new-cas-rules-kick-in-december-7-heres-what-fampo-traders-should-know/slideshow/136471127.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Fed rate hike seen next week, with two on tap in 2027",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/fed-rate-hike-seen-next-week-with-two-on-tap-in-2027/articleshow/136470286.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "5 world market themes for the week ahead",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/5-world-market-themes-for-the-week-ahead/articleshow/136470268.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Indian equities may rebound in 2027, Nifty 50 seen at 28,500 as earnings growth accelerates: Goldman Sachs",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/indian-equities-may-rebound-in-2027-nifty-50-seen-at-28500-as-earnings-growth-accelerates-goldman-sachs/articleshow/136470176.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Wall Street Week Ahead: Fed interest rate outlook set to test US stocks' fragile rebound",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/wall-st-week-ahead-fed-interest-rate-outlook-set-to-test-us-stocks-fragile-rebound/articleshow/136470089.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Crypto rout unlikely to fuel unwind of stablecoin Treasury holdings",
+      "link": "https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/crypto-rout-unlikely-to-fuel-unwind-of-stablecoin-treasury-holdings/articleshow/136465364.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Carl Icahn's firm hits record low after report bondholders hire advisers amid debt selloff",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/carl-icahns-firm-hits-record-low-after-report-bondholders-hire-advisers-amid-debt-selloff/articleshow/136465313.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": -1
+    },
+    {
+      "title": "Oracle's five-year CDS widens to new peak, bond yield hits record high",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/oracles-five-year-cds-widens-to-new-peak-bond-yield-hits-record-high/articleshow/136465251.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 1
+    },
+    {
+      "title": "Blackstone private credit fund redemption requests dip in fourth quarter",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/blackstone-private-credit-fund-redemption-requests-dip-in-fourth-quarter/articleshow/136459616.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Nasdaq to pay $8 mln to settle US SEC charges over microcap IPOs",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/nasdaq-to-pay-8-mln-to-settle-us-sec-charges-over-microcap-ipos/articleshow/136459554.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Nasdaq to pay $8million to settle US SEC charges over microcap IPO applications",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/nasdaq-to-pay-8million-to-settle-us-sec-charges-over-microcap-ipo-applications/articleshow/136458201.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "IREDA board approves Rs 2,994 cr fundraise via QIP",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/ireda-board-approves-rs-2994-cr-fundraise-via-qip/articleshow/136457526.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Tax dept issues uniform, clear procedures for foreign investors to claim tax treaty benefits",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/tax-dept-issues-uniform-clear-procedures-for-foreign-investors-to-claim-tax-treaty-benefits/articleshow/136457286.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Chris Wood's India portfolio gets a shake-up. Check top 10 stocks with highest weightage",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/chris-woods-india-portfolio-gets-a-shake-up-check-top-10-stocks-with-highest-weightage/slideshow/136457223.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "US market records sharp drop as Nvidia sparks fresh AI worries: Stock Market Highlights",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/stock-market-live-updates-dow-jones-nasdaq-sp-500-fed-rate-hike-coreweave-nebius-nvidia-sentinelone-openai-spacex-anthropic-meta-tesla-treasury-yield-news-4th-december-2026/liveblog/136455914.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": -1
+    },
+    {
+      "title": "Anthropic to join Nasdaq-100: What this means for the Claude chatbot-maker",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/anthropic-to-join-nasdaq-100-what-this-means-for-the-claude-chatbot-maker/slideshow/136455428.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Geojit Financial Services launches digital account opening facility for NRIs",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/geojit-financial-services-launches-digital-account-opening-facility-for-nris/articleshow/136455016.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Puravankara eyes Rs 650cr revenue from new housing project in Bengaluru",
+      "link": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/puravankara-eyes-rs-650cr-revenue-from-new-housing-project-in-bengaluru/articleshow/136454974.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Sattva Group aims Rs 900 cr revenue from luxury housing project in Hyderabad",
+      "link": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/sattva-group-aims-rs-900-cr-revenue-from-luxury-housing-project-in-hyderabad/articleshow/136454874.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "India bonds steady, shrug off outsized RBI rate hike",
+      "link": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-steady-shrug-off-outsized-rbi-rate-hike/articleshow/136454823.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Divis Laboratories among 4 stocks hitting 52-week highs; stock rallies up to 27% in a month",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/divis-laboratories-among-4-stocks-hitting-52-week-highs-stock-rallies-up-to-27-in-a-month/slideshow/136454538.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Bitcoin tests $50,000: What's behind the crash, who is gaining and the road ahead",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/bitcoin-tests-50000-whats-behind-the-crash-who-is-gaining-and-the-road-ahead/slideshow/136453913.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "RBI hikes rates, opens corporate debt market to FPIs: 7 big takeaways from MPC",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/rbi-hikes-rates-opens-corporate-debt-market-to-fpis-7-big-takeaways-from-mpc/slideshow/136452982.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Outsized RBI rate hike helps Indian rupee hold ground in face of firmer dollar",
+      "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/outsized-rbi-rate-hike-helps-indian-rupee-hold-ground-in-face-of-firmer-dollar/articleshow/136449679.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "RBI's first outsized rate hike in 4 years drags Indian bonds lower",
+      "link": "https://economictimes.indiatimes.com/markets/bonds/rbis-first-outsized-rate-hike-in-4-years-drags-indian-bonds-lower/articleshow/136442114.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    }
+  ],
+  "mood": {
+    "score": -0.05,
+    "label": "mixed",
+    "by_symbol": {
+      "LT": -1,
+      "ITC": -1
+    }
+  }
+}

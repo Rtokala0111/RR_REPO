@@ -1,0 +1,1521 @@
+{
+  "at": "2026-12-08 10:26",
+  "regime": {
+    "regime": "unknown",
+    "risk_scale": 0.5,
+    "notes": [
+      "Not enough index history"
+    ]
+  },
+  "signals": {
+    "AADHARHFC": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "AADHARHFC",
+      "held": true
+    },
+    "AGSTRA": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "AGSTRA",
+      "held": true
+    },
+    "BEL": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "BEL",
+      "held": true
+    },
+    "BHEL": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "BHEL",
+      "held": true
+    },
+    "BIRLACORPN": {
+      "action": "exit",
+      "score": 15,
+      "reasons": [
+        "RSI 48 healthy (not overbought)"
+      ],
+      "ltp": 812.2999877929688,
+      "atr": 17.524971029781597,
+      "stop": 777.2500457334056,
+      "rsi": 48.29203962527022,
+      "symbol": "BIRLACORPN",
+      "held": true
+    },
+    "CANHLIFE": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "CANHLIFE",
+      "held": true
+    },
+    "CESC": {
+      "action": "exit",
+      "score": 0,
+      "reasons": [],
+      "ltp": 125.02999877929688,
+      "atr": 3.407815934099032,
+      "stop": 118.21436691109881,
+      "rsi": 42.53544866712522,
+      "symbol": "CESC",
+      "held": true
+    },
+    "CHALET": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "CHALET",
+      "held": true
+    },
+    "FORTIS": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "FORTIS",
+      "held": true
+    },
+    "IDFCFIRSTB": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "IDFCFIRSTB",
+      "held": true
+    },
+    "LICI": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "LICI",
+      "held": true
+    },
+    "LLOYDSME": {
+      "action": "exit",
+      "score": 0,
+      "reasons": [],
+      "ltp": 1529.0,
+      "atr": 46.37683810690283,
+      "stop": 1436.2463237861944,
+      "rsi": 27.239337322171153,
+      "symbol": "LLOYDSME",
+      "held": true
+    },
+    "MAHSEAMLES": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "MAHSEAMLES",
+      "held": true
+    },
+    "METROBRAND": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "METROBRAND",
+      "held": true
+    },
+    "NBCC": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "NBCC",
+      "held": true
+    },
+    "PAYTM": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "PAYTM",
+      "held": true
+    },
+    "PIRAMALFIN": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "PIRAMALFIN",
+      "held": true
+    },
+    "PFC": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "PFC",
+      "held": true
+    },
+    "POWERGRID": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "POWERGRID",
+      "held": true
+    },
+    "PRESTIGE": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "PRESTIGE",
+      "held": true
+    },
+    "PRICOLLTD": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "PRICOLLTD",
+      "held": true
+    },
+    "SBIN": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "SBIN",
+      "held": true
+    },
+    "TATACAP": {
+      "action": "exit",
+      "score": 15,
+      "reasons": [
+        "RSI 47 healthy (not overbought)"
+      ],
+      "ltp": 336.3999938964844,
+      "atr": 8.430509438754921,
+      "stop": 319.53897501897455,
+      "rsi": 46.73929109523794,
+      "symbol": "TATACAP",
+      "held": true
+    },
+    "FACT": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "FACT",
+      "held": true
+    },
+    "USHAMART": {
+      "action": "exit",
+      "score": 0,
+      "reasons": [],
+      "ltp": 450.6000061035156,
+      "atr": 13.151529789417546,
+      "stop": 424.29694652468055,
+      "rsi": 42.15683666265952,
+      "symbol": "USHAMART",
+      "held": true
+    },
+    "RELIANCE": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "RELIANCE",
+      "held": false
+    },
+    "HDFCBANK": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "HDFCBANK",
+      "held": false
+    },
+    "ICICIBANK": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "ICICIBANK",
+      "held": false
+    },
+    "INFY": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "INFY",
+      "held": false
+    },
+    "TCS": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "TCS",
+      "held": false
+    },
+    "ITC": {
+      "action": "hold",
+      "score": 50,
+      "reasons": [
+        "above 200-DMA",
+        "3-month return +15.5%",
+        "RSI 63 healthy (not overbought)"
+      ],
+      "ltp": 304.95001220703125,
+      "atr": 6.017485418350485,
+      "stop": 292.9150413703303,
+      "rsi": 63.06523955775645,
+      "symbol": "ITC",
+      "held": false
+    },
+    "LT": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "LT",
+      "held": false
+    },
+    "BHARTIARTL": {
+      "action": "hold",
+      "score": 65,
+      "reasons": [
+        "uptrend (price > 50-EMA > 200-DMA)",
+        "3-month return +11.8%",
+        "RSI 50 healthy (not overbought)"
+      ],
+      "ltp": 2057.10009765625,
+      "atr": 43.954530595294685,
+      "stop": 1969.1910364656605,
+      "rsi": 50.10896768554543,
+      "symbol": "BHARTIARTL",
+      "held": false
+    },
+    "AXISBANK": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "AXISBANK",
+      "held": false
+    },
+    "KOTAKBANK": {
+      "action": "hold",
+      "score": 50,
+      "reasons": [
+        "uptrend (price > 50-EMA > 200-DMA)",
+        "3-month return +23.4%"
+      ],
+      "ltp": 523.7999877929688,
+      "atr": 11.487917448689979,
+      "stop": 500.8241528955888,
+      "rsi": 67.49698192706819,
+      "symbol": "KOTAKBANK",
+      "held": false
+    },
+    "HINDUNILVR": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "HINDUNILVR",
+      "held": false
+    },
+    "BAJFINANCE": {
+      "action": "hold",
+      "score": 53,
+      "reasons": [
+        "uptrend (price > 50-EMA > 200-DMA)",
+        "3-month return +3.8%",
+        "RSI 57 healthy (not overbought)"
+      ],
+      "ltp": 1101.199951171875,
+      "atr": 29.992994047745963,
+      "stop": 1041.2139630763832,
+      "rsi": 56.78748883176931,
+      "symbol": "BAJFINANCE",
+      "held": false
+    },
+    "MARUTI": {
+      "action": "hold",
+      "score": 48,
+      "reasons": [
+        "above 200-DMA",
+        "3-month return +8.9%",
+        "RSI 64 healthy (not overbought)"
+      ],
+      "ltp": 13825.0,
+      "atr": 320.0139578658104,
+      "stop": 13184.972084268378,
+      "rsi": 64.18871363434693,
+      "symbol": "MARUTI",
+      "held": false
+    },
+    "SUNPHARMA": {
+      "action": "hold",
+      "score": 49,
+      "reasons": [
+        "uptrend (price > 50-EMA > 200-DMA)",
+        "3-month return +1.8%",
+        "RSI 59 healthy (not overbought)"
+      ],
+      "ltp": 1933.9000244140625,
+      "atr": 41.824470322570726,
+      "stop": 1850.251083768921,
+      "rsi": 59.47293017343497,
+      "symbol": "SUNPHARMA",
+      "held": false
+    },
+    "TITAN": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "TITAN",
+      "held": false
+    },
+    "ULTRACEMCO": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "ULTRACEMCO",
+      "held": false
+    },
+    "NTPC": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "NTPC",
+      "held": false
+    },
+    "ASIANPAINT": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "ASIANPAINT",
+      "held": false
+    },
+    "NIFTYBEES": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "NIFTYBEES",
+      "held": false
+    },
+    "GOLDBEES": {
+      "action": "skip",
+      "score": 0,
+      "reasons": [
+        "insufficient history"
+      ],
+      "symbol": "GOLDBEES",
+      "held": false
+    }
+  },
+  "portfolio": {
+    "synced": "2026-12-08 10:15",
+    "holdings": [
+      {
+        "isin": "INE883F01010",
+        "name": "AADHAR HOUSING-EQ",
+        "qty": 12.0,
+        "rate": 481.3,
+        "value": 5775.6,
+        "face_value": 10.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 5775.6,
+        "symbol": "AADHARHFC",
+        "price_error": "no price for AADHARHFC"
+      },
+      {
+        "isin": "INE583L01014",
+        "name": "AGS TRANS-EQ",
+        "qty": 85.0,
+        "rate": 4.74,
+        "value": 402.9,
+        "face_value": 10.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 402.9,
+        "symbol": "AGSTRA",
+        "price_error": "no price for AGSTRA"
+      },
+      {
+        "isin": "INE263A01024",
+        "name": "BHARAT ELECTRONIC-EQ",
+        "qty": 16.0,
+        "rate": 411.55,
+        "value": 6584.8,
+        "face_value": 1.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 6584.8,
+        "symbol": "BEL",
+        "price_error": "no price for BEL"
+      },
+      {
+        "isin": "INE257A01026",
+        "name": "BHARAT HEAVY - EQ 2",
+        "qty": 20.0,
+        "rate": 290.65,
+        "value": 5813.0,
+        "face_value": 2.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 5813.0,
+        "symbol": "BHEL",
+        "price_error": "no price for BHEL"
+      },
+      {
+        "isin": "INE340A01012",
+        "name": "BIRLA CORPORATION",
+        "qty": 4.0,
+        "rate": 1119.4,
+        "value": 4477.6,
+        "face_value": 10.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 3242.800048828125,
+        "symbol": "BIRLACORPN",
+        "ltp": 810.7000122070312
+      },
+      {
+        "isin": "INE01TY01017",
+        "name": "CANARA HSBC LI - EQ",
+        "qty": 1820.0,
+        "rate": 123.1,
+        "value": 224042.0,
+        "face_value": 10.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 224042.0,
+        "symbol": "CANHLIFE",
+        "price_error": "no price for CANHLIFE"
+      },
+      {
+        "isin": "INE486A01021",
+        "name": "CESC-EQ1/-",
+        "qty": 25.0,
+        "rate": 170.65,
+        "value": 4266.25,
+        "face_value": 1.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 3123.7499237060547,
+        "symbol": "CESC",
+        "ltp": 124.94999694824219
+      },
+      {
+        "isin": "INE427F01016",
+        "name": "CHALET HOTELS-EQ",
+        "qty": 5.0,
+        "rate": 885.05,
+        "value": 4425.25,
+        "face_value": 10.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 4348.500061035156,
+        "symbol": "CHALET",
+        "ltp": 869.7000122070312
+      },
+      {
+        "isin": "INE061F01013",
+        "name": "FORTIS HEALTHCARE-EQ",
+        "qty": 7.0,
+        "rate": 919.25,
+        "value": 6434.75,
+        "face_value": 10.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 6219.5,
+        "symbol": "FORTIS",
+        "ltp": 888.5
+      },
+      {
+        "isin": "IN0020210228",
+        "name": "GOI SGB 30998 2029",
+        "qty": 1.0,
+        "rate": 13121.7,
+        "value": 13121.7,
+        "face_value": 4791.0,
+        "type": "sgb",
+        "account": "HDFC Bank demat",
+        "live_value": 13121.7,
+        "symbol": null
+      },
+      {
+        "isin": "INF179KC1JX8",
+        "name": "HDFC BSE India Sector Leaders Index Fund - Regular Plan - Growth Option",
+        "qty": 9999.5,
+        "rate": 9.98,
+        "value": 99795.01,
+        "face_value": 10.0,
+        "type": "mf",
+        "account": "HDFC Bank demat",
+        "live_value": 99272.03615,
+        "symbol": null,
+        "amfi_code": 153958,
+        "ltp": 9.9277
+      },
+      {
+        "isin": "INE092T01019",
+        "name": "IDFC FIRST BANK-EQ",
+        "qty": 76.0,
+        "rate": 80.13,
+        "value": 6089.88,
+        "face_value": 10.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 6472.1602783203125,
+        "symbol": "IDFCFIRSTB",
+        "ltp": 85.16000366210938
+      },
+      {
+        "isin": "INE0J1Y01017",
+        "name": "LIFE INSURANCE-EQ",
+        "qty": 34.0,
+        "rate": 894.2,
+        "value": 30402.8,
+        "face_value": 10.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 13940.0,
+        "symbol": "LICI",
+        "ltp": 410.0
+      },
+      {
+        "isin": "INE281B01032",
+        "name": "LLOYDS METALS-EQ",
+        "qty": 4.0,
+        "rate": 1220.85,
+        "value": 4883.4,
+        "face_value": 1.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 6118.39990234375,
+        "symbol": "LLOYDSME",
+        "ltp": 1529.5999755859375
+      },
+      {
+        "isin": "INE271B01025",
+        "name": "MAHARASH SEAM-EQ-RS5",
+        "qty": 8.0,
+        "rate": 589.25,
+        "value": 4714.0,
+        "face_value": 5.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 3920.0,
+        "symbol": "MAHSEAMLES",
+        "ltp": 490.0
+      },
+      {
+        "isin": "INE317I01021",
+        "name": "METRO BRANDS-EQ5/-",
+        "qty": 30.0,
+        "rate": 1171.05,
+        "value": 35131.5,
+        "face_value": 5.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 24712.5,
+        "symbol": "METROBRAND",
+        "ltp": 823.75
+      },
+      {
+        "isin": "INE522D07AP4",
+        "name": "MFL 29112025",
+        "qty": 200.0,
+        "rate": 1966.01,
+        "value": 393202.0,
+        "face_value": 1000.0,
+        "type": "bond",
+        "account": "HDFC Bank demat",
+        "live_value": 393202.0,
+        "symbol": null
+      },
+      {
+        "isin": "INE095N01031",
+        "name": "NBCC (INDIA)-EQ 1/-",
+        "qty": 48.0,
+        "rate": 116.7,
+        "value": 5601.6,
+        "face_value": 1.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 3578.400146484375,
+        "symbol": "NBCC",
+        "ltp": 74.55000305175781
+      },
+      {
+        "isin": "INE982J01020",
+        "name": "ONE97 COMMUNIC-EQ1/-",
+        "qty": 5.0,
+        "rate": 1321.2,
+        "value": 6606.0,
+        "face_value": 1.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 8810.999755859375,
+        "symbol": "PAYTM",
+        "ltp": 1762.199951171875
+      },
+      {
+        "isin": "INE202B01038",
+        "name": "PIRAMAL FINANC-EQ2/-",
+        "qty": 4.0,
+        "rate": 1549.85,
+        "value": 6199.4,
+        "face_value": 2.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 7296.39990234375,
+        "symbol": "PIRAMALFIN",
+        "ltp": 1824.0999755859375
+      },
+      {
+        "isin": "INE134E01011",
+        "name": "POWER FIN CORP -EQ",
+        "qty": 8.0,
+        "rate": 363.1,
+        "value": 2904.8,
+        "face_value": 10.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 2598.39990234375,
+        "symbol": "PFC",
+        "ltp": 324.79998779296875
+      },
+      {
+        "isin": "INE752E01010",
+        "name": "POWER GRID CORP - EQ",
+        "qty": 15.0,
+        "rate": 269.9,
+        "value": 4048.5,
+        "face_value": 10.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 3948.75,
+        "symbol": "POWERGRID",
+        "ltp": 263.25
+      },
+      {
+        "isin": "INE811K01011",
+        "name": "PRESTIGE ESTATES-EQ",
+        "qty": 3.0,
+        "rate": 1676.4,
+        "value": 5029.2,
+        "face_value": 10.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 5316.2999267578125,
+        "symbol": "PRESTIGE",
+        "ltp": 1772.0999755859375
+      },
+      {
+        "isin": "INE726V01018",
+        "name": "PRICOL LIMITED-EQ",
+        "qty": 8.0,
+        "rate": 623.5,
+        "value": 4988.0,
+        "face_value": 1.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 5032.0,
+        "symbol": "PRICOLLTD",
+        "ltp": 629.0
+      },
+      {
+        "isin": "INE062A01020",
+        "name": "SBI - EQ",
+        "qty": 6.0,
+        "rate": 979.55,
+        "value": 5877.3,
+        "face_value": 1.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 6810.0,
+        "symbol": "SBIN",
+        "ltp": 1135.0
+      },
+      {
+        "isin": "INE976I01016",
+        "name": "TATA CAPITAL LTD-EQ",
+        "qty": 403.0,
+        "rate": 327.9,
+        "value": 132143.7,
+        "face_value": 10.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 135911.75,
+        "symbol": "TATACAP",
+        "ltp": 337.25
+      },
+      {
+        "isin": "INE188A01015",
+        "name": "THE FERT & CHEM TRAV",
+        "qty": 6.0,
+        "rate": 876.5,
+        "value": 5259.0,
+        "face_value": 10.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 4733.400146484375,
+        "symbol": "FACT",
+        "ltp": 788.9000244140625
+      },
+      {
+        "isin": "INE228A01035",
+        "name": "USHA MARTIN -EQ RE 1",
+        "qty": 12.0,
+        "rate": 428.1,
+        "value": 5137.2,
+        "face_value": 1.0,
+        "type": "equity",
+        "account": "HDFC Bank demat",
+        "live_value": 5409.0,
+        "symbol": "USHAMART",
+        "ltp": 450.75
+      },
+      {
+        "isin": "INE140A01024",
+        "name": "PIRAMAL ENTERPRISES LIMITED # NEW RS 2- AFTER SPLIT",
+        "qty": 4.0,
+        "rate": 872.6,
+        "value": 3490.4,
+        "type": "equity",
+        "account": "CDSL CAS",
+        "live_value": 3490.4,
+        "symbol": null
+      }
+    ],
+    "sources": [
+      {
+        "source": "Aditya Birla Money funds",
+        "kind": "ledger",
+        "date": "2026-12-07",
+        "path": "C:\\Users\\raghurammtk\\Documents\\RR_REPO\\InvestBot\\InvestBot\\cache\\statements\\2026-12-07_Aditya_Birla_Money_funds_weeklyledger20261205p913126079.pdf",
+        "subject": "Weekly client wise funds and securities balances",
+        "holdings": 0
+      },
+      {
+        "source": "Aditya Birla Money demat",
+        "date": "2026-04-20",
+        "as_on": "2026-03-31",
+        "subject": "CDSL Holding Statement for Client id - 1203760002696519",
+        "holdings": 0
+      },
+      {
+        "source": "CAMS CAS",
+        "date": "2026-03-02",
+        "as_on": null,
+        "subject": "Consolidated Account Statement - CAMS Mailback Request",
+        "holdings": 0
+      },
+      {
+        "source": "HDFC Bank demat",
+        "date": "2025-12-19",
+        "as_on": "2025-12-19",
+        "subject": "Transaction statement for Demat Account number XXXXXXXX_12-2025",
+        "holdings": 28
+      },
+      {
+        "source": "CDSL CAS",
+        "date": "2025-03-10",
+        "as_on": null,
+        "subject": "CDSL Consolidated Account Statement (CAS) across Mutual Funds and\r\n Depositories for-FEB2025-517875736-1-1",
+        "holdings": 24
+      },
+      {
+        "source": "NSDL CAS",
+        "date": "2018-06-14",
+        "as_on": null,
+        "subject": "Your NSDL CAS - May 2018 (CAS ID - 104244259)",
+        "holdings": 0
+      }
+    ],
+    "problems": [
+      "HDFC Bank demat (2026-01-31): could not open PDF \u2014 check STATEMENT_PAN in .env",
+      "HDFC Bank demat (2026-01-31): could not open PDF \u2014 check STATEMENT_PAN in .env"
+    ],
+    "total_value": 1036847.54,
+    "live_total": 1013247.45,
+    "priced_at": "2026-12-08 10:17"
+  },
+  "data_source": "Yahoo Finance",
+  "mf_review": [
+    {
+      "code": 153958,
+      "name": "HDFC BSE India Sector Leaders Index Fund - Regular Plan - Growth Option",
+      "category": null,
+      "units": 9999.5,
+      "nav": 9.9277,
+      "value": 99272.03615,
+      "gain": 0.0,
+      "held_days": 9838,
+      "switch_cost": 0.0,
+      "advice": "HOLD",
+      "why": [
+        "Category not in survey list \u2014 add it to config to get ranking",
+        "purchase date/cost unknown \u2014 tax estimate assumes long-term holding"
+      ],
+      "target": null
+    }
+  ],
+  "mf_top": {
+    "Large Cap Fund": [
+      {
+        "code": 120392,
+        "name": "Invesco India Large Cap Fund - Direct Plan - Growth",
+        "r1": 8.586034622981288,
+        "r3": 14.518414136710621,
+        "r5": 12.953874730002957,
+        "sharpe": 0.7092369378851753,
+        "mdd3": 18.212616822429894,
+        "score": 86.2
+      },
+      {
+        "code": 118870,
+        "name": "Taurus Large Cap Fund - Direct Plan - Growth",
+        "r1": 15.823190262652131,
+        "r3": 14.713226662773371,
+        "r5": 13.415768326770472,
+        "sharpe": 0.8037048276688109,
+        "mdd3": 17.6239986364411,
+        "score": 84.1
+      },
+      {
+        "code": 150797,
+        "name": "WhiteOak Capital Large Cap Fund - Direct Plan - Growth Option",
+        "r1": 4.580011125533123,
+        "r3": 13.763142582276355,
+        "r5": NaN,
+        "sharpe": 0.7087002767937205,
+        "mdd3": 15.248745155346594,
+        "score": 81.4
+      }
+    ],
+    "Flexi Cap Fund": [
+      {
+        "code": 118955,
+        "name": "HDFC Flexi Cap Fund - Direct Plan - Growth Option",
+        "r1": 7.261576756551147,
+        "r3": 15.832403457907706,
+        "r5": 18.702831225815153,
+        "sharpe": 0.9635616512660523,
+        "mdd3": 13.320980118212274,
+        "score": 88.6
+      },
+      {
+        "code": 120564,
+        "name": "Aditya Birla Sun Life Flexi Cap Fund - Direct Plan - GROWTH",
+        "r1": 9.456407813244393,
+        "r3": 14.856907724612567,
+        "r5": 13.334348986330502,
+        "sharpe": 0.7739195792876155,
+        "mdd3": 17.02161768277873,
+        "score": 79.0
+      },
+      {
+        "code": 148404,
+        "name": "BANK OF INDIA FLEXI CAP FUND - Direct Plan - Growth",
+        "r1": 14.33429244049178,
+        "r3": 15.729452726293779,
+        "r5": 17.14918354551218,
+        "sharpe": 0.7548469017415558,
+        "mdd3": 23.729233820976933,
+        "score": 77.8
+      }
+    ],
+    "Large & Mid Cap Fund": [
+      {
+        "code": 120357,
+        "name": "Invesco India Large & Mid Cap Fund - Direct Plan - Growth",
+        "r1": 18.28444297956493,
+        "r3": 22.31228594855925,
+        "r5": 19.628853281047732,
+        "sharpe": 1.0365790966000008,
+        "mdd3": 18.604452785123264,
+        "score": 94.4
+      },
+      {
+        "code": 147704,
+        "name": "Motilal Oswal Large and Midcap Fund - Direct Plan - Growth",
+        "r1": 13.648939356806377,
+        "r3": 19.067966034507645,
+        "r5": 19.25233437003837,
+        "sharpe": 0.7906519134011648,
+        "mdd3": 26.064360347476445,
+        "score": 85.8
+      },
+      {
+        "code": 146772,
+        "name": "HSBC Large & Mid Cap Fund - Direct Plan - Growth",
+        "r1": 14.905200933716234,
+        "r3": 16.76782207669585,
+        "r5": 15.73708008323691,
+        "sharpe": 0.7139622034967336,
+        "mdd3": 25.083326291674883,
+        "score": 81.9
+      }
+    ],
+    "Mid Cap Fund": [
+      {
+        "code": 120403,
+        "name": "Invesco India Mid Cap Fund - Direct Plan - Growth",
+        "r1": 14.45502929469118,
+        "r3": 22.976730048564175,
+        "r5": 20.540336199811236,
+        "sharpe": 1.0319082332679022,
+        "mdd3": 20.07473629440424,
+        "score": 94.3
+      },
+      {
+        "code": 150584,
+        "name": "WhiteOak Capital Mid Cap Fund - Direct Plan - Growth Option",
+        "r1": 11.366947041962327,
+        "r3": 18.56588953712699,
+        "r5": NaN,
+        "sharpe": 0.9125824799095876,
+        "mdd3": 19.32992226704714,
+        "score": 80.9
+      },
+      {
+        "code": 140228,
+        "name": "Edelweiss Mid Cap Fund - Direct Plan - Growth",
+        "r1": 5.417754031826516,
+        "r3": 17.12999182023389,
+        "r5": 18.16628027478069,
+        "sharpe": 0.7901806134931195,
+        "mdd3": 20.061597722046503,
+        "score": 80.4
+      }
+    ],
+    "Small Cap Fund": [
+      {
+        "code": 145137,
+        "name": "Invesco India Small Cap Fund - Direct Plan - Growth",
+        "r1": 23.27218430034128,
+        "r3": 20.316568639924903,
+        "r5": 20.870671605198666,
+        "sharpe": 0.8930254268697831,
+        "mdd3": 23.41212744090442,
+        "score": 91.7
+      },
+      {
+        "code": 147919,
+        "name": "ITI Small Cap Fund - Direct Plan - Growth Option",
+        "r1": 23.823265235920267,
+        "r3": 19.85362100201882,
+        "r5": 20.049390463141137,
+        "sharpe": 0.8612008288909951,
+        "mdd3": 24.171652987907297,
+        "score": 85.6
+      },
+      {
+        "code": 147946,
+        "name": "BANDHAN Small Cap Fund - Direct Plan - Growth",
+        "r1": 11.080256570713388,
+        "r3": 19.552545484789107,
+        "r5": 20.176830082464893,
+        "sharpe": 0.8233117071265448,
+        "mdd3": 22.77836451418226,
+        "score": 82.5
+      }
+    ],
+    "ELSS": [
+      {
+        "code": 142138,
+        "name": "SBI Long Term Advantage Fund - Series V - Direct Plan - Growth",
+        "r1": 6.770012910558854,
+        "r3": 20.125067512638275,
+        "r5": 15.384360090032501,
+        "sharpe": 0.9497499162283126,
+        "mdd3": 16.189094970859273,
+        "score": 93.7
+      },
+      {
+        "code": 133386,
+        "name": "Motilal Oswal ELSS Tax Saver Fund - Direct Plan - Growth",
+        "r1": 13.773345897231447,
+        "r3": 17.427850290163292,
+        "r5": 17.681916229725235,
+        "sharpe": 0.7188367346904548,
+        "mdd3": 27.709597745513598,
+        "score": 84.0
+      },
+      {
+        "code": 150587,
+        "name": "WhiteOak Capital ELSS Tax Saver Fund - Direct Plan - Growth Option",
+        "r1": 6.863004282768448,
+        "r3": 15.304662581019102,
+        "r5": NaN,
+        "sharpe": 0.7854734800792047,
+        "mdd3": 16.35902417962003,
+        "score": 83.1
+      }
+    ],
+    "Index Funds": [
+      {
+        "code": 148555,
+        "name": "Edelweiss MSCI India Domestic & World Healthcare 45 Index Fund - Direct Plan - Growth",
+        "r1": 25.572636076537236,
+        "r3": 21.126889815283413,
+        "r5": 16.492783278254763,
+        "sharpe": 1.2737178023051592,
+        "mdd3": 12.154196097210583,
+        "score": 97.2
+      },
+      {
+        "code": 148381,
+        "name": "Motilal Oswal S&P 500 Index Fund - Direct Plan - GROWTH",
+        "r1": 10.324023526925652,
+        "r3": 21.469067655277474,
+        "r5": 14.992341431563382,
+        "sharpe": 0.9779464393794641,
+        "mdd3": 19.37471725335323,
+        "score": 90.6
+      },
+      {
+        "code": 148815,
+        "name": "Aditya Birla Sun Life Nifty Smallcap 50 Index Fund - Direct Plan - GROWTH",
+        "r1": 16.00878962330865,
+        "r3": 14.108917195647175,
+        "r5": 13.973502900878554,
+        "sharpe": 0.567409351647866,
+        "mdd3": 25.045883841546367,
+        "score": 78.6
+      }
+    ],
+    "Aggressive Hybrid Fund": [
+      {
+        "code": 140382,
+        "name": "Bandhan Aggressive Hybrid Fund - Direct Plan - Growth",
+        "r1": 11.457958007140757,
+        "r3": 15.310595765768852,
+        "r5": 13.356376877268005,
+        "sharpe": 0.7894292166110635,
+        "mdd3": 13.45409292035398,
+        "score": 90.5
+      },
+      {
+        "code": 118624,
+        "name": "Edelweiss Aggressive Hybrid Fund - Direct Plan - growth",
+        "r1": 6.4710610932475765,
+        "r3": 12.563442984896023,
+        "r5": 13.958189241822105,
+        "sharpe": 0.7257154699383479,
+        "mdd3": 12.020739527902853,
+        "score": 83.6
+      },
+      {
+        "code": 139527,
+        "name": "BANK OF INDIA AGGRESSIVE HYBRID FUND - Direct Plan - Growth",
+        "r1": 15.746124031007746,
+        "r3": 13.474810002579506,
+        "r5": 14.470146152142105,
+        "sharpe": 0.6614773932791522,
+        "mdd3": 20.004577706569,
+        "score": 83.3
+      }
+    ],
+    "Balanced Advantage": [
+      {
+        "code": 131670,
+        "name": "Aditya Birla Sun Life Balanced Advantage Fund - Direct Plan - GROWTH",
+        "r1": 8.486789431545239,
+        "r3": 12.153795450908088,
+        "r5": 11.396984902171603,
+        "sharpe": 0.7865338979528458,
+        "mdd3": 8.731438268985993,
+        "score": 93.0
+      },
+      {
+        "code": 126393,
+        "name": "DSP Dynamic Asset Allocation Fund - Direct Plan - Growth",
+        "r1": 7.481205305299188,
+        "r3": 11.209413928160373,
+        "r5": 10.09474395970653,
+        "sharpe": 0.9371409820069705,
+        "mdd3": 5.4889704766817395,
+        "score": 86.5
+      },
+      {
+        "code": 120377,
+        "name": "ICICI Prudential Balanced Advantage Fund - Direct Plan - Growth",
+        "r1": 5.727482678983842,
+        "r3": 11.165120584803123,
+        "r5": 11.4911777049576,
+        "sharpe": 0.7560563442229296,
+        "mdd3": 8.239187492867739,
+        "score": 85.2
+      }
+    ],
+    "Liquid Fund": [
+      {
+        "code": 139538,
+        "name": "Mahindra Manulife Liquid Fund - Direct Plan - Growth",
+        "r1": 6.6295237126414275,
+        "r3": 6.918931717695909,
+        "r5": 6.529195026217316,
+        "sharpe": -0.2297935560261238,
+        "mdd3": 0.010776068860548754,
+        "score": 87.0
+      },
+      {
+        "code": 119369,
+        "name": "BANK OF INDIA LIQUID FUND - Direct Plan - Growth",
+        "r1": 6.58127300106115,
+        "r3": 6.908557481339228,
+        "r5": 6.5127601487715125,
+        "sharpe": -1.7520559151403439,
+        "mdd3": 0.010369564925021954,
+        "score": 80.9
+      },
+      {
+        "code": 120389,
+        "name": "Axis Liquid Fund - Direct Plan - Growth Option",
+        "r1": 6.656611907273646,
+        "r3": 6.946212472570568,
+        "r5": 6.530559902288968,
+        "sharpe": -7.083751275481835,
+        "mdd3": 0.009837907504424374,
+        "score": 80.3
+      }
+    ],
+    "Gilt Fund": [
+      {
+        "code": 120447,
+        "name": "Axis Gilt Fund - Direct Plan - Growth Option",
+        "r1": 4.470186598193826,
+        "r3": 7.000391781829163,
+        "r5": 6.018597694049577,
+        "sharpe": 0.23190235118763744,
+        "mdd3": 2.9598828485166235,
+        "score": 88.2
+      },
+      {
+        "code": 118387,
+        "name": "Bandhan 10 year Constant Maturity Gilt Fund - Direct Plan - Growth",
+        "r1": 3.2931199009093692,
+        "r3": 7.306189822531839,
+        "r5": 5.751811480795754,
+        "sharpe": 0.3127837594204533,
+        "mdd3": 3.30993160318596,
+        "score": 87.1
+      },
+      {
+        "code": 118464,
+        "name": "Bandhan Gilt   Fund - Direct Plan - Growth",
+        "r1": 7.311717606363843,
+        "r3": 8.073315848535657,
+        "r5": 6.436496001334846,
+        "sharpe": 0.4750505239238894,
+        "mdd3": 4.07633202265429,
+        "score": 86.9
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "Coforge among 9 stocks showing White Marubozu pattern",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/coforge-among-9-stocks-showing-white-marubozu-pattern/slideshow/136547837.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Dixon Technologies among 6 stocks showing RSI trending up",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/dixon-technologies-among-6-stocks-showing-rsi-trending-up/slideshow/136547553.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Karur Vysya Bank among 3 stocks that closed above VWAP",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/karur-vysya-bank-among-3-stocks-that-closed-above-vwap/slideshow/136547468.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "US Stock Market Live Updates: US stock futures edge lower as Wall Street extends losing streak; Tesla and Nvidia tumble",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/dow-jones-today-live-updates-us-stock-market-nasdaq-sp-500-tesla-nvidia-ai-stocks-earnings-treasury-yield-news-8th-december-2026/liveblog/136546832.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Positive Breakout: These 5 stocks close above their 200 DMA",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/positive-breakout-these-5-stocks-close-above-their-200-dma/slideshow/136546643.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Amid fears of new-age tech, Bitcoin recovers from 3-year low",
+      "link": "https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/amid-fears-of-new-age-tech-bitcoin-recovers-from-3-year-low/articleshow/136546192.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Adani Enterprises' Rs 1,000 crore NCD issue opens tomorrow, offers up to 9.25% yield",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/adani-enterprises-rs-1000-crore-ncd-issue-opens-tomorrow-offers-up-to-9-25-yield/articleshow/136545704.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 1
+    },
+    {
+      "title": "Wall Street extends the trading day, faces test of overnight liquidity",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/wall-street-extends-the-trading-day-faces-test-of-overnight-liquidity/articleshow/136545707.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Aussie dollar slips ahead of RBA decision, Fed meeting looms",
+      "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/aussie-dollar-slips-ahead-of-rba-decision-fed-meeting-looms/articleshow/136545694.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Gold holds steady as investors await Fed decision",
+      "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-holds-steady-as-investors-await-fed-decision/articleshow/136545638.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Stock Market Live Updates: Sensex rises over 200 points, Nifty above 25,950; PSU bank stocks rally",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-lg-electronics-tips-share-price-08-december-2026/liveblog/136545521.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 2
+    },
+    {
+      "title": "Global Market Today: Asian stocks drop on AI trade woes, oil declines",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-stocks-drop-on-ai-trade-woes-oil-declines/articleshow/136545039.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": -1
+    },
+    {
+      "title": "Cyberattacks disrupt global business; factory, logistics cos hit, IPO cancelled",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/cyberattacks-disrupt-global-business-factory-logistics-cos-hit-ipo-cancelled/articleshow/136545541.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "StockGro parent AssetGro Fintech gets Sebi nod to float IPO",
+      "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/stockgro-parent-assetgro-fintech-gets-sebi-nod-to-float-ipo/articleshow/136533081.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "US stocks today: US stocks slide as AI trade faces fresh scrutiny, Tesla plunges 11% after SpaceX deal collapse",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/us-stocks-today-nasdaq-falls-1-at-open-as-ai-jitters-linger-tesla-drops/articleshow/136533168.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": -1
+    },
+    {
+      "title": "Oyo's Rs 3,350 crore IPO set to hit D-Street this week. Check all key details",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/oyos-rs-3350-crore-ipo-set-to-hit-d-street-this-week-check-all-key-details/slideshow/136530276.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Propstack inks pact with Knight Frank India to provide data on office, warehousing assets",
+      "link": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/propstack-inks-pact-with-knight-frank-india-to-provide-data-on-office-warehousing-assets/articleshow/136529900.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": -1
+    },
+    {
+      "title": "India bonds track Treasuries higher, RBI cash infusion bets rise",
+      "link": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-track-treasuries-higher-rbi-cash-infusion-bets-rise/articleshow/136529800.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 1
+    },
+    {
+      "title": "Tata Sons said to seek stake sale by group firms in IPO plan",
+      "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/tata-sons-said-to-seek-stake-sale-by-group-firms-in-ipo-plan/articleshow/136528351.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Divis Laboratories among 6 stocks hitting 52-week highs; stock rallies up to 25% in a month",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/divis-laboratories-among-6-stocks-hitting-52-week-highs-stock-rallies-up-to-25-in-a-month/slideshow/136528522.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Rupee rises 31 paise to 92.72 against US dollar amid stocks rally",
+      "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-31-paise-to-92-72-against-us-dollar-amid-stocks-rally/articleshow/136526125.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 3
+    },
+    {
+      "title": "ONGC, Coal India among top 10 dividend-yield stocks. Do you own any?",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/ongc-coal-india-among-top-10-dividend-yield-stocks-do-you-own-any/slideshow/136521276.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "India bonds steady as traders await Fed decision",
+      "link": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-steady-as-traders-await-fed-decision/articleshow/136518768.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "23-hour US stock trading begins: Opportunities and risks for global investors",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/23-hour-us-stock-trading-begins-opportunities-and-risks-for-global-investors/slideshow/136519114.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "India bonds seen rising as Treasury yields dip on weak US data",
+      "link": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-seen-rising-as-treasury-yields-dip-on-weak-us-data/articleshow/136518040.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": -1
+    },
+    {
+      "title": "Tech picks: Tata Motors, Cohance among 5 stocks to buy for up to 20% returns in short term",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/tech-picks-tata-motors-cohance-among-5-stocks-to-buy-for-up-to-20-returns-in-short-term/slideshow/136517642.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Global Markets: 5 key triggers investors will track this week",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/global-markets-5-key-triggers-investors-will-track-this-week/slideshow/136516838.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Rupee inches higher as Fed rate hike bets cool, traders cite muted flows",
+      "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-inches-higher-as-fed-rate-hike-bets-cool-traders-cite-muted-flows/articleshow/136516451.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Ashok Leyland among 3 midcap stocks with a rising dividend payout ratio for 5 consecutive years",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/ashok-leyland-among-3-midcap-stocks-with-a-rising-dividend-payout-ratio-for-5-consecutive-years/slideshow/136516883.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Tata Motors among 5 stocks showing White Marubozu pattern",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/tata-motors-among-5-stocks-showing-white-marubozu-pattern/slideshow/136514400.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Ola Electric Mobility among 3 stocks that closed above VWAP",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/ola-electric-mobility-among-3-stocks-that-closed-above-vwap/slideshow/136514343.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Positive Breakout: These 7 stocks close above their 200 DMA",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/positive-breakout-these-7-stocks-close-above-their-200-dma/slideshow/136514304.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "US stocks end lower as AI growth worries mount; Nvidia, Tesla tumble: US Stock Market Highlights",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/dow-jones-today-live-updates-us-stock-market-nasdaq-sp-500/liveblog/136513746.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Indian appliance maker Atomberg to launch IPO on December 11, cuts issue size",
+      "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Gold Silver Rates Highlights: Gold rallies Rs 6,000/10 gram in 4 days; silver trades at Rs 1.62 lakh/kg. Key levels to track",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/live-blog/live-updates-gold-rate-today-7th-december-24k-22k-20k-18-carat-mcx-gold-silver-price-in-delhi-hyderabad-chennai-bengaluru-citywise/liveblog/136513518.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "US stocks begin 23-hour trading in new era for Wall Street",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/us-stocks-begin-23-hour-trading-in-new-era-for-wall-street/articleshow/136512924.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Gold retreats from over two-week high; Fed decision in focus",
+      "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-retreats-from-over-two-week-high-fed-decision-in-focus/articleshow/136512629.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Cyberattack disrupts Bain-backed software firm WHI's IPO plan: Sources",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/cyberattack-disrupts-bain-backed-software-firm-whis-ipo-plan-sources/articleshow/136512464.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": -1
+    },
+    {
+      "title": "Round-the-clock trading looms, bringing headaches and opportunities",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/round-the-clock-trading-looms-bringing-headaches-and-opportunities/articleshow/136512349.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    },
+    {
+      "title": "Asian equities are priced for disaster: Manishi Raychaudhuri",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/asian-equities-are-priced-for-disaster-manishi-raychaudhuri/articleshow/136512396.cms",
+      "source": "economictimes.indiatimes.com",
+      "sentiment": 0
+    }
+  ],
+  "mood": {
+    "score": 0.05,
+    "label": "mixed",
+    "by_symbol": {
+      "ITC": 0,
+      "FACT": 0
+    }
+  }
+}

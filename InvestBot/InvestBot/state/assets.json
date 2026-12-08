@@ -1,0 +1,93 @@
+[
+  {
+    "cls": "bank",
+    "name": "HDFC Bank savings",
+    "value": 0,
+    "id": 1,
+    "updated": ""
+  },
+  {
+    "cls": "bank",
+    "name": "ICICI Bank savings",
+    "value": 0,
+    "id": 2,
+    "updated": ""
+  },
+  {
+    "cls": "bank",
+    "name": "SBI savings",
+    "value": 0,
+    "id": 3,
+    "updated": ""
+  },
+  {
+    "cls": "bank",
+    "name": "Kotak A/c X1705 savings",
+    "value": 0,
+    "id": 4,
+    "updated": ""
+  },
+  {
+    "cls": "bank",
+    "name": "Kotak A/c X2015 savings",
+    "value": 0,
+    "id": 5,
+    "updated": ""
+  },
+  {
+    "cls": "bank",
+    "name": "IDFC First savings",
+    "value": 0,
+    "id": 6,
+    "updated": ""
+  },
+  {
+    "cls": "bank",
+    "name": "IndusInd savings",
+    "value": 0,
+    "id": 7,
+    "updated": ""
+  },
+  {
+    "cls": "bank",
+    "name": "RBL savings",
+    "value": 0,
+    "id": 8,
+    "updated": ""
+  },
+  {
+    "cls": "bank",
+    "name": "PNB savings",
+    "value": 0,
+    "id": 9,
+    "updated": ""
+  },
+  {
+    "cls": "fd",
+    "name": "HDFC Bank fixed deposits (Nizamabad)",
+    "value": 0,
+    "id": 10,
+    "updated": ""
+  },
+  {
+    "cls": "nps",
+    "name": "NPS (Protean)",
+    "value": 0,
+    "id": 11,
+    "updated": ""
+  },
+  {
+    "cls": "gold",
+    "name": "Gold / Sovereign Gold Bonds",
+    "value": 0,
+    "id": 12,
+    "updated": ""
+  },
+  {
+    "cls": "real_estate",
+    "name": "Property (home / plots)",
+    "value": 0,
+    "id": 13,
+    "updated": ""
+  }
+]
